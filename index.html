@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>二次函数入门</title>
+    <meta name="description" content="拖动 a、b、c 看抛物线实时变化：对称轴 x = −b/(2a) 怎么算、顶点怎么求、判别式怎么判断交点，一张图看懂二次函数。" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -70,14 +71,16 @@
         background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
         line-height: 1.65;
       }
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 56px; }
+      html { -webkit-text-size-adjust: 100%; }
+      img, svg { max-width: 100%; }
       h1, h2, .display { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-weight: 400; letter-spacing: 0.02em; }
       header.intro { padding: 10px 2px 4px; }
       header.intro h1 { font-size: clamp(30px, 6vw, 44px); margin: 0 0 6px; }
       header.intro h1 .fx { color: var(--curve); }
       header.intro p { margin: 0; color: var(--ink-soft); font-size: 16px; max-width: 40em; }
       .formula-hero {
-        margin-top: 14px; display: inline-block; background: var(--card); border: 2px solid var(--card-line);
+        margin-top: 14px; display: inline-block; max-width: 100%; overflow-wrap: break-word; background: var(--card); border: 2px solid var(--card-line);
         border-radius: 14px; padding: 10px 20px; box-shadow: var(--shadow);
         font-size: clamp(20px, 4.5vw, 28px); font-weight: 900; letter-spacing: 0.01em;
       }
@@ -118,12 +121,12 @@
       svg#board { width: 100%; height: auto; display: block; touch-action: none; cursor: crosshair; border-radius: 10px; }
       .probe-read { min-height: 30px; margin-top: 8px; padding: 6px 12px; background: var(--chip); border-radius: 10px; font-size: 15px; font-weight: 500; }
       .probe-read b { font-weight: 900; }
-      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
       .fact { background: var(--card); border: 2px solid var(--card-line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
       .fact .k { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
       .fact .v { font-size: 21px; font-weight: 900; margin-top: 2px; }
       .fact .s { font-size: 13px; color: var(--ink-soft); }
-      .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+      .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
       .step { display: flex; gap: 12px; margin-bottom: 12px; }
       .step:last-child { margin-bottom: 0; }
       .step .n {
@@ -148,7 +151,7 @@
       table.sym td.axis-cell { background: var(--red-soft); font-weight: 900; }
       table.sym td.same { font-weight: 900; color: var(--curve); }
       .sym-scroll { overflow-x: auto; }
-      .know-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+      .know-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; }
       .know { border-top: 6px solid var(--curve); }
       .know.red { border-top-color: var(--red); } .know.green { border-top-color: var(--green); } .know.orange { border-top-color: var(--orange); }
       .know .big { font-size: 19px; font-weight: 900; margin: 4px 0 6px; overflow-wrap: break-word; }
@@ -167,6 +170,30 @@
       .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.15; }
       .frac .top { display: block; border-bottom: 2px solid currentColor; padding: 0 4px; }
       .frac .bot { display: block; padding: 0 4px; }
+      @media (max-width: 560px) {
+        .wrap { padding: 14px 10px 40px; }
+        section { margin-top: 22px; }
+        h2.sec { font-size: 21px; }
+        .card { padding: 13px; }
+        .graph-card { padding: 8px 6px 12px; }
+        header.intro p { font-size: 15px; }
+        .formula-hero { padding: 8px 14px; }
+        .ctl-head { flex-wrap: wrap; gap: 0 8px; }
+        .ctl-line input[type="number"] { width: 64px; }
+        .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .fact .v { font-size: 18px; overflow-wrap: break-word; }
+        .sym-scroll { overflow-x: visible; }
+        table.sym { font-size: 13px; }
+        table.sym th, table.sym td { padding: 5px 2px; border-width: 1px; overflow-wrap: break-word; }
+        .quiz-opt { flex: 1 1 auto; text-align: center; }
+        .step .math { font-size: 16px; overflow-wrap: break-word; }
+      }
+      @media print {
+        body { background: #fff; }
+        .wrap { max-width: none; padding: 0; }
+        .card, .fact { box-shadow: none; break-inside: avoid; }
+        section { break-inside: avoid; }
+      }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
   </head>
