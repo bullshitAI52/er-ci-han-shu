@@ -99,6 +99,17 @@
       .ctl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
       .ctl-head label { font-weight: 900; font-size: 17px; }
       .ctl-head .hint { color: var(--ink-soft); font-size: 13px; font-weight: 400; }
+      .ctl-head .num-in {
+        display: none; width: 78px; font: inherit; font-weight: 900; color: inherit;
+        background: var(--card); border: 2px solid var(--card-line); border-radius: 8px;
+        padding: 1px 8px; margin-left: 2px;
+      }
+      .ctl-head .num-in:focus { border-color: var(--curve); outline: none; }
+      @media (hover: hover) and (pointer: fine) {
+        /* 电脑（鼠标）才显示数字输入框；平板/手机触屏只显示数值，避免点开弹出输入法挡住图 */
+        .ctl-head .num-in { display: inline-block; }
+        .ctl-head .val-static { display: none; }
+      }
       .ctl-line { display: flex; align-items: center; gap: 8px; }
       .step-btn {
         flex: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
@@ -309,7 +320,7 @@
     <div class="wrap">
       <header class="intro">
         <h1>二次函数<span class="fx">图纸</span>：一张图看懂抛物线</h1>
-        <p>拖动下面的滑杆，改一改 a、b、c，抛物线就会跟着变。对称轴、顶点、交点全都标在图上，右边还有一步一步的算法。</p>
+        <p>拖动下面的滑杆，改一改 a、b、c，抛物线就会跟着变（在电脑上也可以直接在数字框里输入）。对称轴、顶点、交点全都标在图上，右边还有一步一步的算法。</p>
         <div class="formula-hero" id="heroFormula">y = x² − 2x − 3</div>
         <div class="hero-vertex" id="heroVertex"><span class="hv-label">顶点式</span><span id="heroVertexText">y = (x − 1)² − 4</span></div>
       </header>
@@ -319,7 +330,7 @@
         <div class="lab">
           <div class="card">
             <div class="ctl-row">
-              <div class="ctl-head"><label class="va" for="inA">a = <span id="valA">1</span></label><span class="hint">管开口方向和宽窄</span></div>
+              <div class="ctl-head"><label class="va" for="inA">a = <span class="val-static" id="valA">1</span><input type="number" class="num-in" id="numA" min="-3" max="3" step="0.5" value="1" inputmode="decimal" aria-label="直接输入 a 的值" title="可以直接输入数字" /></label><span class="hint">管开口方向和宽窄</span></div>
               <div class="ctl-line">
                 <button type="button" class="step-btn" data-key="a" data-dir="-1" aria-label="a 减小 0.5">−</button>
                 <input type="range" class="rng-a" id="inA" min="-3" max="3" step="0.5" value="1" aria-label="系数 a（滑动调整）" />
@@ -327,7 +338,7 @@
               </div>
             </div>
             <div class="ctl-row">
-              <div class="ctl-head"><label class="vb" for="inB">b = <span id="valB">−2</span></label><span class="hint">和 a 一起管对称轴</span></div>
+              <div class="ctl-head"><label class="vb" for="inB">b = <span class="val-static" id="valB">−2</span><input type="number" class="num-in" id="numB" min="-8" max="8" step="0.5" value="-2" inputmode="decimal" aria-label="直接输入 b 的值" title="可以直接输入数字" /></label><span class="hint">和 a 一起管对称轴</span></div>
               <div class="ctl-line">
                 <button type="button" class="step-btn" data-key="b" data-dir="-1" aria-label="b 减小 0.5">−</button>
                 <input type="range" class="rng-b" id="inB" min="-8" max="8" step="0.5" value="-2" aria-label="系数 b（滑动调整）" />
@@ -335,7 +346,7 @@
               </div>
             </div>
             <div class="ctl-row">
-              <div class="ctl-head"><label class="vc" for="inC">c = <span id="valC">−3</span></label><span class="hint">图像与 y 轴交点</span></div>
+              <div class="ctl-head"><label class="vc" for="inC">c = <span class="val-static" id="valC">−3</span><input type="number" class="num-in" id="numC" min="-8" max="8" step="0.5" value="-3" inputmode="decimal" aria-label="直接输入 c 的值" title="可以直接输入数字" /></label><span class="hint">图像与 y 轴交点</span></div>
               <div class="ctl-line">
                 <button type="button" class="step-btn" data-key="c" data-dir="-1" aria-label="c 减小 0.5">−</button>
                 <input type="range" class="rng-c" id="inC" min="-8" max="8" step="0.5" value="-3" aria-label="系数 c（滑动调整）" />
@@ -1114,6 +1125,11 @@
         $("valA").textContent = disp(state.a);
         $("valB").textContent = disp(state.b);
         $("valC").textContent = disp(state.c);
+        // 电脑版数字输入框跟随当前值（正在输入时不打断）
+        [["numA", "a"], ["numB", "b"], ["numC", "c"]].forEach(function (pair) {
+          var inp = $(pair[0]);
+          if (inp && document.activeElement !== inp) inp.value = state[pair[1]];
+        });
         renderFacts(r); renderAxisSpot(r); renderVertexSpot(r); renderVertexLab(r); drawNumLine(r); renderSteps(r); renderTable(r);
       }
 
@@ -1125,6 +1141,20 @@
         rng.addEventListener("input", function () { state[key] = snap(parseFloat(rng.value), mm[0], mm[1]); render(); });
       }
       bindCtl("inA", "a"); bindCtl("inB", "b"); bindCtl("inC", "c");
+      // 电脑版：数字框直接输入（触屏设备上输入框不显示，仍是滑杆+加减按钮）
+      function bindNum(numId, key) {
+        var inp = $(numId), mm = ctlRange[key];
+        if (!inp) return;
+        inp.addEventListener("change", function () {
+          var v = parseFloat(inp.value);
+          if (isNaN(v)) { inp.value = state[key]; return; }
+          state[key] = snap(v, mm[0], mm[1]);
+          document.getElementById("in" + key.toUpperCase()).value = state[key];
+          render();
+        });
+        inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") inp.blur(); });
+      }
+      bindNum("numA", "a"); bindNum("numB", "b"); bindNum("numC", "c");
       Array.prototype.forEach.call(document.querySelectorAll(".step-btn"), function (btn) {
         btn.addEventListener("click", function () {
           var key = btn.getAttribute("data-key"), dir = parseFloat(btn.getAttribute("data-dir")), mm = ctlRange[key];
