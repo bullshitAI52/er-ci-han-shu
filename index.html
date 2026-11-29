@@ -234,6 +234,30 @@
       .hero-vertex .hv-label { font-size: 13px; font-weight: 900; color: var(--curve); letter-spacing: 0.06em; margin-right: 8px; }
       @media (max-width: 560px) { .hero-vertex { margin-left: 0; display: block; text-align: center; } }
       svg#numline { width: 100%; height: auto; display: block; }
+      .vtx-hero { border: 3px solid var(--curve); margin-bottom: 16px; }
+      .vtx-hero .tag {
+        display: inline-block; background: var(--curve); color: #fff; font-weight: 900; font-size: 13px;
+        border-radius: 999px; padding: 2px 12px; letter-spacing: 0.08em;
+      }
+      .vtx-flow {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 12px 0 6px;
+        font-size: clamp(21px, 4.4vw, 32px); font-weight: 900; line-height: 1.3; overflow-wrap: break-word;
+      }
+      .vtx-flow .vtx-arrow { color: var(--curve); font-size: clamp(17px, 3.4vw, 24px); white-space: nowrap; }
+      .vtx-flow .vtx-to { color: var(--curve); }
+      .vtx-hero .vtx-sub { margin: 6px 0 0; font-size: 16px; font-weight: 700; overflow-wrap: break-word; }
+      .vtx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+      @media (max-width: 960px) { .vtx-grid { grid-template-columns: 1fr; } }
+      svg#vboard { width: 100%; height: auto; display: block; border-radius: 10px; }
+      table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; }
+      table.cmp th, table.cmp td { border: 2px solid var(--card-line); padding: 8px 10px; text-align: left; overflow-wrap: break-word; }
+      table.cmp th { background: var(--chip); font-weight: 900; }
+      table.cmp td:first-child { font-weight: 900; white-space: nowrap; }
+      table.cmp tr.now td { background: var(--green-soft); font-weight: 700; }
+      .trap-list { margin: 0; padding: 0; list-style: none; font-size: 16px; }
+      .trap-list li { padding: 7px 10px; border-radius: 8px; background: var(--chip); margin-bottom: 8px; }
+      .trap-list li b { font-weight: 900; }
+      .trap-list .th { color: var(--red); font-weight: 900; }
       .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.15; }
       .frac .top { display: block; border-bottom: 2px solid currentColor; padding: 0 4px; }
       .frac .bot { display: block; padding: 0 4px; }
@@ -336,8 +360,55 @@
         </div>
       </section>
 
+      <section aria-label="顶点式专区：一般式转顶点式">
+        <h2 class="sec"><span class="no">3</span>顶点式专区：一般式 → 顶点式</h2>
+        <p style="margin:0 0 14px;color:var(--ink-soft);font-size:16px;max-width:62em">同一条抛物线有两种写法：<strong style="color:var(--ink)">一般式</strong> y = ax² + bx + c 告诉你系数，<strong style="color:var(--curve)">顶点式</strong> y = a(x − h)² + k 直接把顶点写在式子里。这一大块就练一件事：用<strong style="color:var(--ink)">配方法</strong>把一般式一步一步变成顶点式，再到图上看它到底「搬」了多远。拖动第 1 节的滑杆或点下面的例子，下面每一步的数字都会跟着变。</p>
+        <div class="card vtx-hero" id="vtxHero"></div>
+        <div class="vtx-grid">
+          <div class="card" id="convertCard"></div>
+          <div class="card graph-card">
+            <h3 style="margin:2px 4px 6px">对应图形：顶点式就是把 y = ax² 搬个家</h3>
+            <svg id="vboard" viewBox="0 0 800 560" role="img" aria-label="顶点式平移对应图：基础抛物线 y=ax² 平移到当前抛物线"></svg>
+            <div class="probe-read" id="shiftRead"></div>
+          </div>
+        </div>
+        <div class="steps-grid" style="margin-top:16px">
+          <div class="card">
+            <h3>两种写法对照：各能读出什么</h3>
+            <table class="cmp">
+              <tr><th>想知道</th><th>一般式 y = ax² + bx + c</th><th>顶点式 y = a(x − h)² + k</th></tr>
+              <tr><td>顶点</td><td>要先算 x = −b/(2a)，再代回算 y</td><td><b>直接读：(h, k)</b></td></tr>
+              <tr><td>对称轴</td><td>x = −b/(2a)，要套公式</td><td><b>直接读：x = h</b></td></tr>
+              <tr><td>最大 / 最小值</td><td>算出顶点后才知道</td><td><b>直接读：k</b></td></tr>
+              <tr><td>与 y 轴交点</td><td><b>直接读：c</b></td><td>要令 x = 0 展开算</td></tr>
+              <tr><td>开口与形状</td><td colspan="2">都看同一个 a：a 不变，形状就不变，变的只是位置</td></tr>
+              <tr class="now"><td>当前函数</td><td id="cmpGenNow">—</td><td id="cmpVtxNow">—</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <h3>读顶点式防错：括号里是「减 h」</h3>
+            <ul class="trap-list">
+              <li>看到 (x − 3)² → <span class="th">h = 3</span>，顶点横坐标是 3；</li>
+              <li>看到 (x + 3)² → 它是 (x − (−3))²，<span class="th">h = −3</span>，千万别读成 3；</li>
+              <li>看到就是 x²，没有括号 → <span class="th">h = 0</span>，顶点在 y 轴上；</li>
+              <li>最后的 + k / − k 照着符号直接读：+ 5 就是 k = 5，− 4 就是 k = −4，<b>不用变号</b>。</li>
+            </ul>
+            <div class="result-line blue" id="vtxTrapLive" style="margin-top:2px"></div>
+            <p style="margin:12px 0 0;color:var(--ink-soft);font-size:14px">一句话记牢：<b style="color:var(--ink)">h 变号读，k 原样读。</b></p>
+            <div class="presets" style="margin-top:12px" role="group" aria-label="顶点式转换例子">
+              <span style="font-weight:900;font-size:14px;align-self:center">换个例子练转换：</span>
+              <button class="btn" data-preset="1,-2,-3">y = x²−2x−3</button>
+              <button class="btn" data-preset="2,4,2">y = 2x²+4x+2</button>
+              <button class="btn" data-preset="1,0,-4">y = x²−4</button>
+              <button class="btn" data-preset="1,6,5">y = x²+6x+5</button>
+              <button class="btn" data-preset="-1,-2,3">y = −x²−2x+3</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section aria-label="对称值表">
-        <h2 class="sec"><span class="no">3</span>看表找规律：轴两边一样高</h2>
+        <h2 class="sec"><span class="no">4</span>看表找规律：轴两边一样高</h2>
         <div class="card">
           <p style="margin-top:0">取对称轴左右<strong>等距离</strong>的点算一算 y——两边的 y 总是相等的，这就是「对称」的意思。中间一列就是顶点。</p>
           <div class="sym-scroll"><table class="sym" id="symTable"></table></div>
@@ -345,7 +416,7 @@
       </section>
 
       <section aria-label="公式卡片">
-        <h2 class="sec"><span class="no">4</span>要记住的几张卡</h2>
+        <h2 class="sec"><span class="no">5</span>要记住的几张卡</h2>
         <div class="know-grid">
           <div class="card know">
             <h3>一般式</h3>
@@ -383,7 +454,7 @@
       </section>
 
       <section aria-label="练一练">
-        <h2 class="sec"><span class="no">5</span>练一练</h2>
+        <h2 class="sec"><span class="no">6</span>练一练</h2>
         <div class="card">
           <div class="quiz-q" id="quizQ">题目加载中…</div>
           <div class="quiz-opts" id="quizOpts"></div>
@@ -690,6 +761,187 @@
           '<p style="margin:8px 0 0;color:var(--ink-soft)">' + readH + ' 反过来，给你顶点式也能直接读顶点，不用再套公式硬算。</p></div>';
       }
 
+      /* ---------- 顶点式专区：配方法转换 + 平移对应图 ---------- */
+      function absFrac(f) { return new Frac(Math.abs(f.n), f.d); }
+      function addTermHTML(f) { // 常数项的带符号写法，如 " + 3" / " − 3/4"，0 则为空
+        if (f.n === 0) return "";
+        return " " + (f.n > 0 ? "+ " : "− ") + fracHTML(absFrac(f));
+      }
+      function aPreHTML() { // 顶点式/配方里 a 的前缀：1 省略，−1 只写负号
+        if (state.a === 1) return "";
+        if (state.a === -1) return "−";
+        return disp(state.a);
+      }
+      function insidePolyHTML(baF) { // 提出 a 后括号里的 x² + (b/a)x
+        if (baF.n === 0) return "x²";
+        var mag = absFrac(baF);
+        var coef = (mag.n === 1 && mag.d === 1) ? "" : fracHTML(mag);
+        return "x² " + (baF.n > 0 ? "+ " : "− ") + coef + "x";
+      }
+      function sqBracketHTML(hF) { // (x − h)² 的 HTML，h 用分数
+        if (hF.n === 0) return "x²";
+        return "(x " + (hF.n > 0 ? "− " : "+ ") + fracHTML(absFrac(hF)) + ")²";
+      }
+      function shiftWord(v, posWord, negWord) { // 平移方向用词
+        return v > 0 ? posWord : negWord;
+      }
+      function renderVertexLab(r) {
+        var hero = $("vtxHero"), card = $("convertCard"), trap = $("vtxTrapLive");
+        if (!hero || !card) return;
+        if (!r.isQuad) {
+          hero.innerHTML = '<span class="tag">一般式 → 顶点式 · 实时对照</span>' +
+            '<div class="warn" style="margin-top:12px">现在 a = 0，不是二次函数，没有顶点式可变。把 a 拖回不为 0 再看。</div>';
+          card.innerHTML = "<h3>配方法：一步一步变成顶点式</h3><div class='warn'>先把 a 拖成不为 0 的数，这里会用你当前的数字演示配方法。</div>";
+          if (trap) trap.textContent = "a = 0 时没有顶点式。";
+          var cg = $("cmpGenNow"), cv = $("cmpVtxNow");
+          if (cg) cg.textContent = funcString() + "（直线）";
+          if (cv) cv.textContent = "没有顶点式";
+          return;
+        }
+        var A = Math.round(state.a * 2), B = Math.round(state.b * 2), C = Math.round(state.c * 2);
+        var aF = new Frac(A, 2), cF = new Frac(C, 2);
+        var baF = new Frac(B, A);            // b/a
+        var hbF = new Frac(B, 2 * A);        // b/(2a)，正好是 −h
+        var sqF = hbF.mul(hbF);              // (b/2a)²，配方要加的数
+        var aSqF = aF.mul(sqF);              // a·(b/2a)²
+        var negASqF = new Frac(-aSqF.n, aSqF.d);
+        var hTxt = fracText(r.hF), kTxt = fracText(r.kF);
+        var aPre = aPreHTML();
+
+        hero.innerHTML = '<span class="tag">一般式 → 顶点式 · 实时对照</span>' +
+          '<div class="vtx-flow"><span>' + funcString() + '</span><span class="vtx-arrow">— 配方法 →</span><span class="vtx-to">' + vertexFormString(r) + '</span></div>' +
+          '<p class="vtx-sub">两个式子是<b>同一个函数</b>：展开顶点式，应该和一般式一字不差。变的只是写法——顶点 <span style="color:var(--red)">(' + hTxt + ', </span><span style="color:var(--green)">' + kTxt + ')</span> 被直接写进了式子，a 还是原来那个 a = ' + disp(state.a) + '。</p>';
+
+        var step2note, step2formula;
+        if (sqF.n === 0) {
+          step2note = "现在 b = 0，x 的系数一半是 0，要加的数是 0² = 0——等于不用加，括号里本来就是完全平方。";
+          step2formula = "y = " + aPre + "(" + insidePolyHTML(baF) + ")" + addTermHTML(cF) + "（不用加减）";
+        } else {
+          step2note = "括号里配上完全平方：加上「x 系数一半的平方」——x 的系数是 " + fracText(baF) + "，一半是 " + fracText(hbF) + "，平方是 " + fracText(sqF) + "；加了就要减掉同一个数，值才不变。";
+          step2formula = "y = " + aPre + "(" + insidePolyHTML(baF) + " + " + fracHTML(sqF) + " − " + fracHTML(sqF) + ")" + addTermHTML(cF);
+        }
+        card.innerHTML =
+          "<h3>配方法：一步一步变成顶点式</h3>" +
+          '<div class="step"><span class="n blue">1</span><p><b>提出 a</b>：只把 x² 和 x 两项的 a 提出来，常数项 c 留在括号外。<br><span class="math">y = ' + aPre + "(" + insidePolyHTML(baF) + ")" + addTermHTML(cF) + "</span></p></div>" +
+          '<div class="step"><span class="n blue">2</span><p><b>配方</b>：' + step2note + '<br><span class="math">' + step2formula + "</span></p></div>" +
+          '<div class="step"><span class="n blue">3</span><p><b>凑成平方</b>：括号里前三项正好是 ' + sqBracketHTML(r.hF) + '，多减的那一份乘上 a 搬到括号外。<br><span class="math">y = ' + aPre + sqBracketHTML(r.hF) + addTermHTML(negASqF) + addTermHTML(cF) + "</span></p></div>" +
+          '<div class="step"><span class="n blue">4</span><p><b>合并常数</b>：' + (negASqF.n === 0 ? "括号外只有常数项" : "括号外两项合并") + '：<span class="math">' + fracText(negASqF) + " + (" + fracText(cF) + ") = " + fracText(r.kF) + '</span>，这就是 k。<br><span class="math">y = ' + vertexFormString(r) + "</span></p></div>" +
+          '<div class="step"><span class="n blue">5</span><p><b>直接读答案</b>：顶点 <span class="math">(' + hTxt + ", " + kTxt + ")</span>，对称轴 <span class=\"math\">x = " + hTxt + "</span>，" + (state.a > 0 ? "最小值" : "最大值") + ' <span class="math">y = ' + kTxt + "</span>。</p></div>" +
+          '<div class="result-line blue">顶点式：' + vertexFormString(r) + "</div>" +
+          '<p style="margin:10px 0 0;color:var(--ink-soft);font-size:14px">赶时间也有捷径：h = −b ÷ (2a) = ' + hTxt + '，把 x = ' + hTxt + ' 代回一般式得 k = ' + kTxt + '，再套模板 y = a(x − h)² + k——和配方法的结果完全一样，配方法只是告诉你这个模板是从哪来的。</p>';
+
+        if (trap) {
+          if (r.hF.n === 0) trap.innerHTML = "当前顶点式 " + vertexFormString(r) + "：没有括号里的加减，h = 0；末尾常数照读，k = " + kTxt + "。顶点 (0, " + kTxt + ")。";
+          else if (r.hF.n > 0) trap.innerHTML = "当前顶点式 " + vertexFormString(r) + "：括号里是 (x − " + fracText(absFrac(r.hF)) + ")，减掉的数就是 h = " + hTxt + "；k 照读 = " + kTxt + "。顶点 (" + hTxt + ", " + kTxt + ")。";
+          else trap.innerHTML = "当前顶点式 " + vertexFormString(r) + "：括号里是 (x + " + fracText(absFrac(r.hF)) + ")，要变号读，h = " + hTxt + "（不是 " + fracText(absFrac(r.hF)) + "！）；k 照读 = " + kTxt + "。顶点 (" + hTxt + ", " + kTxt + ")。";
+        }
+        var cg2 = $("cmpGenNow"), cv2 = $("cmpVtxNow");
+        if (cg2) cg2.textContent = funcString() + "（c = " + disp(state.c) + " 直接读）";
+        if (cv2) cv2.textContent = vertexFormString(r) + "（顶点 (" + hTxt + ", " + kTxt + ") 直接读）";
+        drawVBoard(r);
+      }
+
+      /* ---------- 顶点式对应图：y = ax² 平移到当前抛物线 ---------- */
+      function drawVBoard(r) {
+        var svgV = document.getElementById("vboard");
+        var read = $("shiftRead");
+        if (!svgV) return;
+        while (svgV.firstChild) svgV.removeChild(svgV.firstChild);
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var gridC = dark ? "rgba(140,170,255,0.14)" : "rgba(64,108,190,0.16)";
+        var axisC = dark ? "#8fa3d9" : "#5b6f9e";
+        var txtC = dark ? "#a7b1cc" : "#5b6f9e";
+        var curveC = dark ? "#6ea8ff" : "#1f5fd6";
+        var redC = dark ? "#ff7a6e" : "#e2483d";
+        var greenC = dark ? "#3ecf9a" : "#12805c";
+        var orangeC = dark ? "#f5a94b" : "#d97a16";
+        var grayC = dark ? "#93a0bd" : "#8494b3";
+        var VL = 48, VR = 20, VT = 20, VB = 40, VW = 800, VH = 560;
+        var VXMIN = -8, VXMAX = 8, VYMIN = -10, VYMAX = 10;
+        function VX(x) { return VL + (x - VXMIN) / (VXMAX - VXMIN) * (VW - VL - VR); }
+        function VY(y) { return VT + (VYMAX - y) / (VYMAX - VYMIN) * (VH - VT - VB); }
+        function vlabel(txt, x, y, fill, size, anchor) {
+          var t = el("text", { x: x, y: y, "font-size": size || 13, fill: fill, "text-anchor": anchor || "middle", "font-weight": 900 });
+          t.textContent = txt; return t;
+        }
+        var defs = el("defs", {});
+        var clip = el("clipPath", { id: "vPlotClip" });
+        clip.appendChild(el("rect", { x: VL, y: VT, width: VW - VL - VR, height: VH - VT - VB }));
+        defs.appendChild(clip); svgV.appendChild(defs);
+        var g = el("g", {});
+        for (var gx = VXMIN; gx <= VXMAX; gx++) g.appendChild(el("line", { x1: VX(gx), y1: VT, x2: VX(gx), y2: VH - VB, stroke: gridC, "stroke-width": 1 }));
+        for (var gy = VYMIN; gy <= VYMAX; gy++) g.appendChild(el("line", { x1: VL, y1: VY(gy), x2: VW - VR, y2: VY(gy), stroke: gridC, "stroke-width": 1 }));
+        svgV.appendChild(g);
+        var ax = el("g", {});
+        ax.appendChild(el("line", { x1: VL, y1: VY(0), x2: VW - VR, y2: VY(0), stroke: axisC, "stroke-width": 2 }));
+        ax.appendChild(el("line", { x1: VX(0), y1: VT, x2: VX(0), y2: VH - VB, stroke: axisC, "stroke-width": 2 }));
+        for (var lx = VXMIN; lx <= VXMAX; lx += 2) { if (lx !== 0) ax.appendChild(vlabel(disp(lx), VX(lx), VY(0) + 20, txtC, 12.5)); }
+        for (var ly = VYMIN; ly <= VYMAX; ly += 2) { if (ly !== 0) ax.appendChild(vlabel(disp(ly), VX(0) - 8, VY(ly) + 4, txtC, 12.5, "end")); }
+        ax.appendChild(vlabel("x", VW - VR - 2, VY(0) - 8, txtC, 13, "end"));
+        ax.appendChild(vlabel("y", VX(0) + 12, VT + 6, txtC, 13));
+        svgV.appendChild(ax);
+        var plot = el("g", { "clip-path": "url(#vPlotClip)" });
+        function curvePath(fn) {
+          var d = "", started = false;
+          for (var x = VXMIN; x <= VXMAX + 0.001; x += 0.04) {
+            d += (started ? " L " : " M ") + VX(x).toFixed(1) + " " + VY(fn(x)).toFixed(1);
+            started = true;
+          }
+          return d;
+        }
+        if (!r.isQuad) {
+          plot.appendChild(el("path", { d: curvePath(f), fill: "none", stroke: curveC, "stroke-width": 3.5 }));
+          svgV.appendChild(plot);
+          if (read) read.innerHTML = "现在 a = 0，图像是直线，没有顶点，也谈不上平移。把 a 拖回不为 0 再看。";
+          return;
+        }
+        var a = state.a, h = r.h, k = r.k;
+        // 基础抛物线 y = a x²（灰色虚线）
+        plot.appendChild(el("path", { d: curvePath(function (x) { return a * x * x; }), fill: "none", stroke: grayC, "stroke-width": 2.5, "stroke-dasharray": "7 6" }));
+        // 对称轴
+        plot.appendChild(el("line", { x1: VX(h), y1: VT, x2: VX(h), y2: VH - VB, stroke: redC, "stroke-width": 1.8, "stroke-dasharray": "8 6", opacity: 0.8 }));
+        // 平移路径：先横移再竖移（折线 + 箭头）
+        if (h !== 0 || k !== 0) {
+          var path = "M " + VX(0) + " " + VY(0);
+          if (h !== 0) path += " L " + VX(h) + " " + VY(0);
+          if (k !== 0) path += " L " + VX(h) + " " + VY(k);
+          plot.appendChild(el("path", { d: path, fill: "none", stroke: orangeC, "stroke-width": 2.5 }));
+          if (k !== 0) {
+            var dirK = k > 0 ? -1 : 1;
+            plot.appendChild(el("path", { d: "M " + VX(h) + " " + VY(k) + " l -6 " + (10 * dirK) + " h 12 z", fill: orangeC }));
+          } else if (h !== 0) {
+            var dirH = h > 0 ? 1 : -1;
+            plot.appendChild(el("path", { d: "M " + VX(h) + " " + VY(0) + " l " + (-10 * dirH) + " -6 v 12 z", fill: orangeC }));
+          }
+          if (h !== 0) plot.appendChild(vlabel((h > 0 ? "右移 " : "左移 ") + fracText(absFrac(r.hF)), (VX(0) + VX(h)) / 2, VY(0) + (k >= 0 ? 26 : -12), orangeC, 14));
+          if (k !== 0) plot.appendChild(vlabel((k > 0 ? "上移 " : "下移 ") + fracText(absFrac(r.kF)), VX(h) + (h >= 0 ? -12 : 12), (VY(0) + VY(k)) / 2 + 4, orangeC, 14, h >= 0 ? "end" : "start"));
+        }
+        // 当前抛物线（蓝色实线）
+        plot.appendChild(el("path", { d: curvePath(f), fill: "none", stroke: curveC, "stroke-width": 3.5, "stroke-linejoin": "round" }));
+        // 原点顶点（灰）与新顶点（红）
+        plot.appendChild(el("circle", { cx: VX(0), cy: VY(0), r: 6, fill: grayC, stroke: "#fff", "stroke-width": 2 }));
+        plot.appendChild(vlabel("y = " + (a === 1 ? "" : (a === -1 ? "−" : disp(a))) + "x² 的顶点 (0, 0)", VX(0) + (h >= 0 ? -12 : 12), VY(0) + (a > 0 ? 30 : -16), grayC, 13, h >= 0 ? "end" : "start"));
+        if (k >= VYMIN - 1 && k <= VYMAX + 1) {
+          plot.appendChild(el("circle", { cx: VX(h), cy: VY(k), r: 7, fill: redC, stroke: "#fff", "stroke-width": 2.5 }));
+          plot.appendChild(vlabel("顶点 (" + fracText(r.hF) + ", " + fracText(r.kF) + ")", VX(h) + (h >= 1 ? -10 : 10), VY(k) + (a > 0 ? 26 : -12), redC, 14.5, h >= 1 ? "end" : "start"));
+        }
+        svgV.appendChild(plot);
+        // 图例
+        var lg = el("g", {});
+        lg.appendChild(el("line", { x1: VL + 6, y1: VT + 12, x2: VL + 40, y2: VT + 12, stroke: grayC, "stroke-width": 2.5, "stroke-dasharray": "7 6" }));
+        lg.appendChild(vlabel("基础抛物线 y = " + (a === 1 ? "" : (a === -1 ? "−" : disp(a))) + "x²", VL + 46, VT + 17, grayC, 13, "start"));
+        lg.appendChild(el("line", { x1: VL + 6, y1: VT + 34, x2: VL + 40, y2: VT + 34, stroke: curveC, "stroke-width": 3.5 }));
+        lg.appendChild(vlabel("现在的抛物线 " + vertexFormString(r), VL + 46, VT + 39, curveC, 13, "start"));
+        svgV.appendChild(lg);
+        if (read) {
+          var parts = [];
+          if (h !== 0) parts.push("先向" + (h > 0 ? "右" : "左") + "平移 <b>" + fracText(absFrac(r.hF)) + "</b>（这是 h）");
+          if (k !== 0) parts.push("再向" + (k > 0 ? "上" : "下") + "平移 <b>" + fracText(absFrac(r.kF)) + "</b>（这是 k）");
+          if (parts.length === 0) read.innerHTML = "现在 h = 0、k = 0，顶点式就是 y = " + (a === 1 ? "" : (a === -1 ? "−" : disp(a))) + "x² 本身，两条抛物线完全重合，没有平移。";
+          else read.innerHTML = "把基础抛物线 y = " + (a === 1 ? "" : (a === -1 ? "−" : disp(a))) + "x²（灰色虚线）" + parts.join("，") + "，就得到现在的抛物线（蓝色实线）。a 没变，所以<b>形状和开口一模一样</b>，只是顶点从 (0, 0) 搬到了 <b>(" + fracText(r.hF) + ", " + fracText(r.kF) + ")</b>——这正是顶点式里 (x − h)² 和 + k 的意思。";
+        }
+      }
+
       /* ---------- 数轴：把对称轴标出来 ---------- */
       function drawNumLine(r) {
         var svgN = document.getElementById("numline");
@@ -842,7 +1094,7 @@
         $("valA").textContent = disp(state.a);
         $("valB").textContent = disp(state.b);
         $("valC").textContent = disp(state.c);
-        renderFacts(r); renderAxisSpot(r); renderVertexSpot(r); drawNumLine(r); renderSteps(r); renderTable(r);
+        renderFacts(r); renderAxisSpot(r); renderVertexSpot(r); renderVertexLab(r); drawNumLine(r); renderSteps(r); renderTable(r);
       }
 
       /* ---------- 控件联动 ---------- */
