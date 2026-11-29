@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>二次函数入门</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light dark;
+        --paper: #fcfdff;
+        --grid-line: rgba(64, 108, 190, 0.13);
+        --grid-line-strong: rgba(64, 108, 190, 0.28);
+        --ink: #1d2a4a;
+        --ink-soft: #4a5878;
+        --card: #ffffff;
+        --card-line: #d7e0f2;
+        --curve: #1f5fd6;
+        --red: #e2483d;
+        --red-soft: #fdecea;
+        --green: #12805c;
+        --green-soft: #e6f5ef;
+        --orange: #d97a16;
+        --orange-soft: #fdf1e2;
+        --ca: #1f5fd6;
+        --cb: #12805c;
+        --cc: #d97a16;
+        --chip: #eef3fd;
+        --shadow: 0 2px 10px rgba(29, 42, 74, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101527;
+          --grid-line: rgba(140, 170, 255, 0.10);
+          --grid-line-strong: rgba(140, 170, 255, 0.22);
+          --ink: #e9edf9;
+          --ink-soft: #a7b1cc;
+          --card: #1a2138;
+          --card-line: #33406a;
+          --curve: #6ea8ff;
+          --red: #ff7a6e;
+          --red-soft: #3d2321;
+          --green: #3ecf9a;
+          --green-soft: #17382c;
+          --orange: #f5a94b;
+          --orange-soft: #3d2c14;
+          --ca: #6ea8ff;
+          --cb: #3ecf9a;
+          --cc: #f5a94b;
+          --chip: #232c4a;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      body {
+        margin: 0;
+        font-family: "Noto Sans SC", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(var(--grid-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+          linear-gradient(var(--grid-line-strong) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-line-strong) 1px, transparent 1px);
+        background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
+      h1, h2, .display { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+      header.intro { padding: 10px 2px 4px; }
+      header.intro h1 { font-size: clamp(30px, 6vw, 44px); margin: 0 0 6px; }
+      header.intro h1 .fx { color: var(--curve); }
+      header.intro p { margin: 0; color: var(--ink-soft); font-size: 16px; max-width: 40em; }
+      .formula-hero {
+        margin-top: 14px; display: inline-block; background: var(--card); border: 2px solid var(--card-line);
+        border-radius: 14px; padding: 10px 20px; box-shadow: var(--shadow);
+        font-size: clamp(20px, 4.5vw, 28px); font-weight: 900; letter-spacing: 0.01em;
+      }
+      .va { color: var(--ca); } .vb { color: var(--cb); } .vc { color: var(--cc); }
+      section { margin-top: 28px; }
+      h2.sec { font-size: 24px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+      h2.sec .no {
+        display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+        border-radius: 50%; background: var(--curve); color: #fff; font-size: 17px; flex: none;
+        font-family: "Noto Sans SC", sans-serif; font-weight: 900;
+      }
+      .lab { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+      @media (max-width: 860px) { .lab { grid-template-columns: 1fr; } }
+      .card { background: var(--card); border: 2px solid var(--card-line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; }
+      .ctl-row { margin-bottom: 14px; }
+      .ctl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+      .ctl-head label { font-weight: 900; font-size: 17px; }
+      .ctl-head .hint { color: var(--ink-soft); font-size: 13px; font-weight: 400; }
+      .ctl-line { display: flex; align-items: center; gap: 10px; }
+      .ctl-line input[type="range"] { flex: 1; height: 36px; }
+      .ctl-line input[type="number"] {
+        width: 74px; font-size: 17px; font-weight: 700; text-align: center; padding: 4px 6px;
+        border: 2px solid var(--card-line); border-radius: 10px; background: var(--paper); color: var(--ink);
+      }
+      input.rng-a { accent-color: var(--ca); } input.rng-b { accent-color: var(--cb); } input.rng-c { accent-color: var(--cc); }
+      .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .btn {
+        font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; color: var(--ink);
+        background: var(--chip); border: 2px solid var(--card-line); border-radius: 999px; padding: 6px 14px;
+      }
+      .btn:hover { border-color: var(--curve); }
+      .btn:active { transform: translateY(1px); }
+      .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; border-top: 2px dashed var(--card-line); padding-top: 14px; }
+      .tgl { font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border-radius: 999px; padding: 5px 13px;
+        background: transparent; color: var(--ink-soft); border: 2px solid var(--card-line); }
+      .tgl[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .graph-card { padding: 10px 10px 14px; }
+      svg#board { width: 100%; height: auto; display: block; touch-action: none; cursor: crosshair; border-radius: 10px; }
+      .probe-read { min-height: 30px; margin-top: 8px; padding: 6px 12px; background: var(--chip); border-radius: 10px; font-size: 15px; font-weight: 500; }
+      .probe-read b { font-weight: 900; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+      .fact { background: var(--card); border: 2px solid var(--card-line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+      .fact .k { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+      .fact .v { font-size: 21px; font-weight: 900; margin-top: 2px; }
+      .fact .s { font-size: 13px; color: var(--ink-soft); }
+      .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+      .step { display: flex; gap: 12px; margin-bottom: 12px; }
+      .step:last-child { margin-bottom: 0; }
+      .step .n {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; margin-top: 3px;
+        background: var(--red); color: #fff; font-weight: 900; font-size: 15px;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .step .n.blue { background: var(--curve); } .step .n.green { background: var(--green); }
+      .step p { margin: 0; }
+      .step .math { font-weight: 900; font-size: 17px; }
+      .card h3 { margin: 0 0 12px; font-size: 19px; font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+      .result-line { margin-top: 10px; border-radius: 12px; padding: 10px 14px; font-weight: 900; font-size: 17px; }
+      .result-line.red { background: var(--red-soft); }
+      .result-line.blue { background: var(--chip); }
+      .result-line.green { background: var(--green-soft); }
+      .delta-cases { margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; }
+      .delta-cases li { padding: 6px 10px; border-radius: 8px; color: var(--ink-soft); }
+      .delta-cases li.on { background: var(--green-soft); color: var(--ink); font-weight: 900; }
+      table.sym { width: 100%; border-collapse: collapse; font-size: 16px; }
+      table.sym th, table.sym td { border: 2px solid var(--card-line); padding: 8px 6px; text-align: center; }
+      table.sym th { background: var(--chip); font-weight: 900; }
+      table.sym td.axis-cell { background: var(--red-soft); font-weight: 900; }
+      table.sym td.same { font-weight: 900; color: var(--curve); }
+      .sym-scroll { overflow-x: auto; }
+      .know-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+      .know { border-top: 6px solid var(--curve); }
+      .know.red { border-top-color: var(--red); } .know.green { border-top-color: var(--green); } .know.orange { border-top-color: var(--orange); }
+      .know .big { font-size: 19px; font-weight: 900; margin: 4px 0 6px; overflow-wrap: break-word; }
+      .know p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+      .know p b { color: var(--ink); }
+      .quiz-q { font-size: 19px; font-weight: 900; margin-bottom: 12px; }
+      .quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+      .quiz-opt { font-size: 17px; padding: 8px 20px; }
+      .quiz-opt.right { background: var(--green); border-color: var(--green); color: #fff; }
+      .quiz-opt.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+      .quiz-fb { margin-top: 12px; font-size: 16px; min-height: 28px; }
+      .quiz-fb .ok { color: var(--green); font-weight: 900; }
+      .quiz-fb .no { color: var(--red); font-weight: 900; }
+      .warn { background: var(--orange-soft); border-radius: 12px; padding: 12px 14px; font-weight: 700; }
+      footer { margin-top: 36px; color: var(--ink-soft); font-size: 14px; text-align: center; }
+      .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.15; }
+      .frac .top { display: block; border-bottom: 2px solid currentColor; padding: 0 4px; }
+      .frac .bot { display: block; padding: 0 4px; }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="intro">
+        <h1>二次函数<span class="fx">图纸</span>：一张图看懂抛物线</h1>
+        <p>拖动下面的滑杆，改一改 a、b、c，抛物线就会跟着变。对称轴、顶点、交点全都标在图上，右边还有一步一步的算法。</p>
+        <div class="formula-hero" id="heroFormula">y = x² − 2x − 3</div>
+      </header>
+
+      <section aria-label="动手画一画">
+        <h2 class="sec"><span class="no">1</span>动手画一画</h2>
+        <div class="lab">
+          <div class="card">
+            <div class="ctl-row">
+              <div class="ctl-head"><label class="va" for="inA">a = <span id="valA">1</span></label><span class="hint">管开口方向和宽窄</span></div>
+              <div class="ctl-line">
+                <input type="range" class="rng-a" id="inA" min="-3" max="3" step="0.5" value="1" aria-label="系数 a" />
+                <input type="number" id="numA" min="-3" max="3" step="0.5" value="1" aria-label="系数 a 数值" />
+              </div>
+            </div>
+            <div class="ctl-row">
+              <div class="ctl-head"><label class="vb" for="inB">b = <span id="valB">−2</span></label><span class="hint">和 a 一起管对称轴</span></div>
+              <div class="ctl-line">
+                <input type="range" class="rng-b" id="inB" min="-8" max="8" step="0.5" value="-2" aria-label="系数 b" />
+                <input type="number" id="numB" min="-8" max="8" step="0.5" value="-2" aria-label="系数 b 数值" />
+              </div>
+            </div>
+            <div class="ctl-row">
+              <div class="ctl-head"><label class="vc" for="inC">c = <span id="valC">−3</span></label><span class="hint">图像与 y 轴交点</span></div>
+              <div class="ctl-line">
+                <input type="range" class="rng-c" id="inC" min="-8" max="8" step="0.5" value="-3" aria-label="系数 c" />
+                <input type="number" id="numC" min="-8" max="8" step="0.5" value="-3" aria-label="系数 c 数值" />
+              </div>
+            </div>
+            <div class="presets" role="group" aria-label="例子">
+              <button class="btn" data-preset="1,0,0">y = x²</button>
+              <button class="btn" data-preset="1,-2,-3">y = x²−2x−3</button>
+              <button class="btn" data-preset="-1,4,-1">y = −x²+4x−1</button>
+              <button class="btn" data-preset="2,4,2">y = 2x²+4x+2</button>
+              <button class="btn" data-preset="1,2,5">y = x²+2x+5</button>
+            </div>
+            <div class="toggles" role="group" aria-label="图上显示">
+              <button class="tgl" id="tglAxis" aria-pressed="true">对称轴</button>
+              <button class="tgl" id="tglVertex" aria-pressed="true">顶点</button>
+              <button class="tgl" id="tglRoots" aria-pressed="true">与坐标轴的交点</button>
+            </div>
+          </div>
+          <div class="card graph-card">
+            <svg id="board" viewBox="0 0 800 660" role="img" aria-label="二次函数图像（坐标图）"></svg>
+            <div class="probe-read" id="probeRead">💡 在图上按住滑动：蓝点沿着抛物线走，看看它和对称轴另一边的镜像点，y 一样高。</div>
+          </div>
+        </div>
+        <div class="facts" id="facts"></div>
+      </section>
+
+      <section aria-label="对称轴怎么算">
+        <h2 class="sec"><span class="no">2</span>对称轴怎么算</h2>
+        <div class="steps-grid">
+          <div class="card" id="axisCard"></div>
+          <div class="card" id="vertexCard"></div>
+          <div class="card" id="deltaCard"></div>
+        </div>
+      </section>
+
+      <section aria-label="对称值表">
+        <h2 class="sec"><span class="no">3</span>看表找规律：轴两边一样高</h2>
+        <div class="card">
+          <p style="margin-top:0">取对称轴左右<strong>等距离</strong>的点算一算 y——两边的 y 总是相等的，这就是「对称」的意思。中间一列就是顶点。</p>
+          <div class="sym-scroll"><table class="sym" id="symTable"></table></div>
+        </div>
+      </section>
+
+      <section aria-label="公式卡片">
+        <h2 class="sec"><span class="no">4</span>要记住的几张卡</h2>
+        <div class="know-grid">
+          <div class="card know">
+            <h3>一般式</h3>
+            <div class="big">y = ax² + bx + c（a ≠ 0）</div>
+            <p>三个字母各管一摊：<b>a</b> 管开口，<b>b</b> 和 a 一起管对称轴，<b>c</b> 是图像碰到 y 轴的高度。</p>
+          </div>
+          <div class="card know red">
+            <h3>对称轴公式</h3>
+            <div class="big">x = −b ÷ (2a)</div>
+            <p>口诀：<b>「负 b 除以 2a」</b>。算出来的 x 就是那条竖直的对称轴，抛物线沿着它对折能完全重合。</p>
+          </div>
+          <div class="card know red">
+            <h3>顶点</h3>
+            <div class="big">(−b/2a , (4ac−b²)/4a)</div>
+            <p>顶点的横坐标就是对称轴；把横坐标代回原式也能算出纵坐标。开口向上顶点是<b>最低点</b>，向下是<b>最高点</b>。</p>
+          </div>
+          <div class="card know green">
+            <h3>开口方向</h3>
+            <div class="big">a &gt; 0 向上，a &lt; 0 向下</div>
+            <p>a 是正数，抛物线像笑脸 ∪；a 是负数，像撇嘴 ∩。|a| 越大开口越窄，|a| 越小开口越宽。</p>
+          </div>
+          <div class="card know green">
+            <h3>顶点式</h3>
+            <div class="big">y = a(x − h)² + k</div>
+            <p>写成这个样子，顶点 <b>(h, k)</b> 一眼就能读出来，对称轴是 x = h。上面图里会实时帮你改写。</p>
+          </div>
+          <div class="card know orange">
+            <h3>判别式 Δ</h3>
+            <div class="big">Δ = b² − 4ac</div>
+            <p>它决定抛物线和 x 轴碰几次：<b>Δ &gt; 0 碰 2 次，Δ = 0 碰 1 次，Δ &lt; 0 不碰</b>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="练一练">
+        <h2 class="sec"><span class="no">5</span>练一练</h2>
+        <div class="card">
+          <div class="quiz-q" id="quizQ">题目加载中…</div>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div class="quiz-fb" id="quizFb"></div>
+          <button class="btn" id="quizNext" style="margin-top:6px">换一题</button>
+        </div>
+      </section>
+
+      <footer>小提示：先自己用公式算一遍，再拖滑杆看图验证——算对了，图会给你作证。</footer>
+    </div>
+
+    <script>
+      "use strict";
+      /* ---------- 工具：分数与数字显示 ---------- */
+      function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+      function Frac(n, d) { this.n = n; this.d = d || 1; if (this.d < 0) { this.n = -this.n; this.d = -this.d; } var g = gcd(this.n, this.d); this.n /= g; this.d /= g; }
+      Frac.prototype.add = function (o) { return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); };
+      Frac.prototype.mul = function (o) { return new Frac(this.n * o.n, this.d * o.d); };
+      Frac.prototype.val = function () { return this.n / this.d; };
+      Frac.prototype.eq = function (o) { return this.n === o.n && this.d === o.d; };
+      function disp(x) { // 数字 → 好看的字符串（负号用 −，去掉多余小数）
+        var s = (Math.round(x * 100) / 100).toString();
+        return s.replace("-", "−");
+      }
+      function fracHTML(f) {
+        if (f.d === 1) return disp(f.n);
+        var sign = f.n < 0 ? "−" : "";
+        return sign + '<span class="frac"><span class="top">' + Math.abs(f.n) + '</span><span class="bot">' + f.d + "</span></span>";
+      }
+      function fracText(f) { return f.d === 1 ? disp(f.n) : disp(f.n) + "/" + disp(f.d); }
+
+      /* ---------- 状态 ---------- */
+      var state = { a: 1, b: -2, c: -3 };
+      var show = { axis: true, vertex: true, roots: true };
+      var probe = null; // 探点 x 值
+
+      function halves() { return { A: Math.round(state.a * 2), B: Math.round(state.b * 2), C: Math.round(state.c * 2) }; }
+      function calc() {
+        var h = halves(), A = h.A, B = h.B, C = h.C;
+        var out = { isQuad: state.a !== 0 };
+        if (!out.isQuad) return out;
+        out.hF = new Frac(-B, 2 * A); // 对称轴 x = -b/(2a)
+        var aF = new Frac(A, 2), bF = new Frac(B, 2), cF = new Frac(C, 2);
+        out.kF = aF.mul(out.hF).mul(out.hF).add(bF.mul(out.hF)).add(cF); // 顶点纵坐标
+        out.deltaF = new Frac(B * B - 4 * A * C, 4); // Δ = b²-4ac
+        out.delta = out.deltaF.val();
+        out.h = out.hF.val(); out.k = out.kF.val();
+        out.roots = [];
+        if (out.delta > 0) {
+          var sq = Math.sqrt(out.delta);
+          out.roots = [(-state.b - sq) / (2 * state.a), (-state.b + sq) / (2 * state.a)];
+        } else if (out.delta === 0) { out.roots = [out.h]; }
+        return out;
+      }
+      function f(x) { return state.a * x * x + state.b * x + state.c; }
+
+      /* ---------- 函数式拼写 ---------- */
+      function coefHTML(v, letter) { // 如 2x² / x / −3
+        if (v === 0) return "";
+        var sign = v < 0 ? "−" : "+";
+        var av = Math.abs(v);
+        var body = (av === 1 && letter) ? letter : disp(av) + letter;
+        return { sign: sign, body: body };
+      }
+      function funcString() {
+        if (state.a === 0) {
+          var s0 = "y = ";
+          if (state.b !== 0) { var tb = coefHTML(state.b, "x"); s0 += (state.b < 0 ? "−" : "") + tb.body; }
+          if (state.c !== 0) s0 += (state.b !== 0 ? " " + coefHTML(state.c, "").sign + " " : (state.c < 0 ? "−" : "")) + coefHTML(state.c, "").body;
+          if (state.b === 0 && state.c === 0) s0 += "0";
+          return s0;
+        }
+        var t1 = coefHTML(state.a, "x²"), t2 = coefHTML(state.b, "x"), t3 = coefHTML(state.c, "");
+        var s = "y = " + (state.a < 0 ? "−" : "") + t1.body;
+        if (state.b !== 0) s += " " + t2.sign + " " + t2.body;
+        if (state.c !== 0) s += " " + t3.sign + " " + t3.body;
+        return s;
+      }
+      function vertexFormString(r) {
+        var s = "y = " + (state.a < 0 ? "−" : "") + (Math.abs(state.a) === 1 ? "" : disp(Math.abs(state.a)));
+        var hh = r.hF;
+        if (hh.n === 0) s += "x²";
+        else s += "(x " + (hh.n > 0 ? "− " : "+ ") + fracText(new Frac(Math.abs(hh.n), hh.d)) + ")²";
+        if (r.kF.n !== 0) s += " " + (r.kF.n > 0 ? "+ " : "− ") + fracText(new Frac(Math.abs(r.kF.n), r.kF.d));
+        return s;
+      }
+
+      /* ---------- 画图 ---------- */
+      var svg = document.getElementById("board");
+      var NS = "http://www.w3.org/2000/svg";
+      var PL = 48, PR = 20, PT = 20, PB = 40, W = 800, H = 660;
+      var XMIN = -8, XMAX = 8, YMIN = -10, YMAX = 10;
+      function X(x) { return PL + (x - XMIN) / (XMAX - XMIN) * (W - PL - PR); }
+      function Y(y) { return PT + (YMAX - y) / (YMAX - YMIN) * (H - PT - PB); }
+      function el(name, attrs) {
+        var e = document.createElementNS(NS, name);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        return e;
+      }
+      function draw() {
+        var r = calc();
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var gridC = dark ? "rgba(140,170,255,0.14)" : "rgba(64,108,190,0.16)";
+        var axisC = dark ? "#8fa3d9" : "#5b6f9e";
+        var txtC = dark ? "#a7b1cc" : "#5b6f9e";
+        var curveC = dark ? "#6ea8ff" : "#1f5fd6";
+        var redC = dark ? "#ff7a6e" : "#e2483d";
+        var greenC = dark ? "#3ecf9a" : "#12805c";
+        var orangeC = dark ? "#f5a94b" : "#d97a16";
+
+        var defs = el("defs", {});
+        var clip = el("clipPath", { id: "plotClip" });
+        clip.appendChild(el("rect", { x: PL, y: PT, width: W - PL - PR, height: H - PT - PB }));
+        defs.appendChild(clip); svg.appendChild(defs);
+
+        var g = el("g", {});
+        for (var gx = XMIN; gx <= XMAX; gx++) g.appendChild(el("line", { x1: X(gx), y1: PT, x2: X(gx), y2: H - PB, stroke: gridC, "stroke-width": 1 }));
+        for (var gy = YMIN; gy <= YMAX; gy++) g.appendChild(el("line", { x1: PL, y1: Y(gy), x2: W - PR, y2: Y(gy), stroke: gridC, "stroke-width": 1 }));
+        svg.appendChild(g);
+
+        // 坐标轴
+        var ax = el("g", {});
+        ax.appendChild(el("line", { x1: PL, y1: Y(0), x2: W - PR, y2: Y(0), stroke: axisC, "stroke-width": 2 }));
+        ax.appendChild(el("line", { x1: X(0), y1: PT, x2: X(0), y2: H - PB, stroke: axisC, "stroke-width": 2 }));
+        ax.appendChild(el("path", { d: "M " + (W - PR) + " " + Y(0) + " l -9 -4.5 v 9 z", fill: axisC }));
+        ax.appendChild(el("path", { d: "M " + X(0) + " " + PT + " l -4.5 9 h 9 z", fill: axisC }));
+        function label(txt, x, y, anchor) {
+          var t = el("text", { x: x, y: y, "font-size": 13, fill: txtC, "text-anchor": anchor || "middle", "font-weight": 700 });
+          t.textContent = txt; return t;
+        }
+        for (var lx = XMIN; lx <= XMAX; lx += 2) { if (lx !== 0) ax.appendChild(label(disp(lx), X(lx), Y(0) + 20)); }
+        for (var ly = YMIN; ly <= YMAX; ly += 2) { if (ly !== 0) ax.appendChild(label(disp(ly), X(0) - 8, Y(ly) + 4, "end")); }
+        ax.appendChild(label("O", X(0) - 10, Y(0) + 18));
+        ax.appendChild(label("x", W - PR - 2, Y(0) - 8, "end"));
+        ax.appendChild(label("y", X(0) + 12, PT + 6));
+        svg.appendChild(ax);
+
+        var plot = el("g", { "clip-path": "url(#plotClip)" });
+
+        // 对称轴
+        if (r.isQuad && show.axis) {
+          plot.appendChild(el("line", { x1: X(r.h), y1: PT, x2: X(r.h), y2: H - PB, stroke: redC, "stroke-width": 2, "stroke-dasharray": "8 6" }));
+          var at = el("text", { x: X(r.h) + (r.h >= 0 ? -6 : 6), y: PT + 16, "font-size": 14, fill: redC, "font-weight": 900, "text-anchor": r.h >= 0 ? "end" : "start" });
+          at.textContent = "对称轴 x = " + fracText(r.hF); plot.appendChild(at);
+        }
+
+        // 曲线（二次或一次）
+        var d = "", started = false;
+        for (var x = XMIN; x <= XMAX + 0.001; x += 0.04) {
+          var y = f(x);
+          d += (started ? " L " : " M ") + X(x).toFixed(1) + " " + Y(y).toFixed(1);
+          started = true;
+        }
+        plot.appendChild(el("path", { d: d, fill: "none", stroke: curveC, "stroke-width": 3.5, "stroke-linejoin": "round" }));
+
+        // 交点
+        if (r.isQuad && show.roots) {
+          r.roots.forEach(function (rx) {
+            if (rx >= XMIN && rx <= XMAX) {
+              plot.appendChild(el("circle", { cx: X(rx), cy: Y(0), r: 6, fill: greenC, stroke: "#fff", "stroke-width": 2 }));
+              var t = el("text", { x: X(rx), y: Y(0) - 12, "font-size": 13.5, fill: greenC, "font-weight": 900, "text-anchor": "middle" });
+              t.textContent = "(" + disp(rx) + ", 0)"; plot.appendChild(t);
+            }
+          });
+          if (state.c >= YMIN && state.c <= YMAX) {
+            plot.appendChild(el("circle", { cx: X(0), cy: Y(state.c), r: 6, fill: orangeC, stroke: "#fff", "stroke-width": 2 }));
+            var t2 = el("text", { x: X(0) + 10, y: Y(state.c) + (state.c >= 0 ? -8 : 18), "font-size": 13.5, fill: orangeC, "font-weight": 900 });
+            t2.textContent = "(0, " + disp(state.c) + ")"; plot.appendChild(t2);
+          }
+        }
+
+        // 顶点
+        if (r.isQuad && show.vertex && r.k >= YMIN - 1 && r.k <= YMAX + 1) {
+          plot.appendChild(el("circle", { cx: X(r.h), cy: Y(r.k), r: 7, fill: redC, stroke: "#fff", "stroke-width": 2.5 }));
+          var vt = el("text", { x: X(r.h) + (r.h >= 1 ? -10 : 10), y: Y(r.k) + (state.a > 0 ? 24 : -12), "font-size": 14.5, fill: redC, "font-weight": 900, "text-anchor": r.h >= 1 ? "end" : "start" });
+          vt.textContent = "顶点 (" + fracText(r.hF) + ", " + fracText(r.kF) + ")"; plot.appendChild(vt);
+        }
+
+        // 探点 + 镜像点
+        if (probe !== null && r.isQuad) {
+          var px = Math.max(XMIN, Math.min(XMAX, probe));
+          var py = f(px);
+          if (py >= YMIN && py <= YMAX) {
+            var mx = 2 * r.h - px;
+            var my = f(mx);
+            if (mx >= XMIN && mx <= XMAX && my >= YMIN && my <= YMAX && Math.abs(mx - px) > 0.01) {
+              plot.appendChild(el("line", { x1: X(px), y1: Y(py), x2: X(mx), y2: Y(my), stroke: redC, "stroke-width": 1.5, "stroke-dasharray": "4 4", opacity: 0.7 }));
+              plot.appendChild(el("circle", { cx: X(mx), cy: Y(my), r: 6, fill: "none", stroke: redC, "stroke-width": 2.5 }));
+            }
+            plot.appendChild(el("circle", { cx: X(px), cy: Y(py), r: 6.5, fill: curveC, stroke: "#fff", "stroke-width": 2 }));
+          }
+        }
+        svg.appendChild(plot);
+        return r;
+      }
+    </script>
+    <script>
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- 顶部事实条 ---------- */
+      function renderFacts(r) {
+        var box = $("facts");
+        if (!r.isQuad) {
+          box.innerHTML = '<div class="fact" style="grid-column:1/-1"><div class="warn">a = 0 的时候，x² 这一项消失了，它就不再是二次函数，而是一条直线 ' + funcString() +
+            "。把 a 拖回不为 0，抛物线就回来啦。</div></div>";
+          return;
+        }
+        var openTxt = state.a > 0 ? "开口向上 ∪" : "开口向下 ∩";
+        var openSub = state.a > 0 ? "顶点是最低点" : "顶点是最高点";
+        var rootsTxt = r.delta > 0 ? "碰 2 次" : (r.delta === 0 ? "碰 1 次" : "不碰");
+        box.innerHTML =
+          '<div class="fact"><div class="k">一般式</div><div class="v" style="font-size:19px">' + funcString() + '</div><div class="s">顶点式：' + vertexFormString(r) + "</div></div>" +
+          '<div class="fact"><div class="k">开口</div><div class="v">' + openTxt + '</div><div class="s">' + openSub + "，|a| = " + disp(Math.abs(state.a)) + "</div></div>" +
+          '<div class="fact"><div class="k">对称轴</div><div class="v">x = ' + fracText(r.hF) + '</div><div class="s">公式：x = −b ÷ (2a)</div></div>' +
+          '<div class="fact"><div class="k">顶点</div><div class="v">(' + fracText(r.hF) + ", " + fracText(r.kF) + ')</div><div class="s">' + (state.a > 0 ? "最小值" : "最大值") + " y = " + fracText(r.kF) + "</div></div>" +
+          '<div class="fact"><div class="k">与 x 轴</div><div class="v">' + rootsTxt + '</div><div class="s">Δ = ' + fracText(r.deltaF) + "（Δ = b² − 4ac）</div></div>" +
+          '<div class="fact"><div class="k">与 y 轴交点</div><div class="v">(0, ' + disp(state.c) + ')</div><div class="s">就是 c 的值</div></div>';
+      }
+
+      /* ---------- 步骤卡 ---------- */
+      function renderSteps(r) {
+        var a = state.a, b = state.b, c = state.c;
+        if (!r.isQuad) {
+          $("axisCard").innerHTML = "<h3>对称轴怎么算</h3><div class='warn'>现在 a = 0，图像是直线，没有对称轴和顶点。先把 a 拖成不为 0 的数。</div>";
+          $("vertexCard").innerHTML = "<h3>顶点怎么算</h3><div class='warn'>直线没有顶点。</div>";
+          $("deltaCard").innerHTML = "<h3>判别式 Δ</h3><div class='warn'>判别式是二次函数专用的。</div>";
+          return;
+        }
+        var B = Math.round(b * 2), A = Math.round(a * 2);
+        $("axisCard").innerHTML =
+          "<h3>对称轴怎么算</h3>" +
+          '<div class="step"><span class="n">1</span><p>记住公式：<span class="math">x = −b ÷ (2a)</span>，口诀「负 b 除以 2a」。</p></div>' +
+          '<div class="step"><span class="n">2</span><p>先认出三个数：<b class="va">a = ' + disp(a) + '</b>，<b class="vb">b = ' + disp(b) + '</b>，<b class="vc">c = ' + disp(c) + "</b>。</p></div>" +
+          '<div class="step"><span class="n">3</span><p>代进公式：<span class="math">x = −(' + disp(b) + ") ÷ (2 × " + disp(a) + ")</span> ＝ <span class='math'>x = " + fracHTML(new Frac(-B, 2 * A)) + "</span>。</p></div>" +
+          '<div class="step"><span class="n">4</span><p>在图上 x = ' + fracText(r.hF) + " 处画一条竖直的虚线——抛物线沿着它对折，两边完全重合。</p></div>" +
+          '<div class="result-line red">对称轴：x = ' + fracText(r.hF) + "</div>";
+
+        // 顶点：代回原式，一步步算
+        var h = r.h, k = r.k;
+        var p1 = a * h * h, p2 = b * h;
+        $("vertexCard").innerHTML =
+          "<h3>顶点怎么算</h3>" +
+          '<div class="step"><span class="n blue">1</span><p>顶点的横坐标就是对称轴：<span class="math">x = ' + fracText(r.hF) + "</span>。</p></div>" +
+          '<div class="step"><span class="n blue">2</span><p>把这个 x 代回原式算 y：<br><span class="math">y = ' + disp(a) + " × (" + fracText(r.hF) + ")² + (" + disp(b) + ") × (" + fracText(r.hF) + ") + (" + disp(c) + ")</span></p></div>" +
+          '<div class="step"><span class="n blue">3</span><p>逐项算：<span class="math">= ' + disp(Math.round(p1 * 100) / 100) + " + (" + disp(Math.round(p2 * 100) / 100) + ") + (" + disp(c) + ") = " + fracHTML(r.kF) + "</span>。</p></div>" +
+          '<div class="step"><span class="n blue">4</span><p>也可以用顶点公式直接算纵坐标：(4ac − b²) ÷ (4a)，结果一样。</p></div>' +
+          '<div class="result-line blue">顶点：(' + fracText(r.hF) + ", " + fracText(r.kF) + ")，" + (a > 0 ? "是最低点" : "是最高点") + "</div>";
+
+        var d = r.delta;
+        var rootsLine = "";
+        if (d > 0) {
+          rootsLine = '<div class="result-line green">两个交点：x₁ = ' + disp(r.roots[0]) + "，x₂ = " + disp(r.roots[1]) + "</div>";
+        } else if (d === 0) {
+          rootsLine = '<div class="result-line green">只有一个交点：顶点正好落在 x 轴上，x = ' + fracText(r.hF) + "</div>";
+        } else {
+          rootsLine = '<div class="result-line green">抛物线够不着 x 轴，没有交点。</div>';
+        }
+        $("deltaCard").innerHTML =
+          "<h3>判别式：和 x 轴碰几次</h3>" +
+          '<div class="step"><span class="n green">1</span><p>公式：<span class="math">Δ = b² − 4ac</span>。</p></div>' +
+          '<div class="step"><span class="n green">2</span><p>代入：<span class="math">Δ = (' + disp(b) + ")² − 4 × " + disp(a) + " × " + disp(c) + " = " + fracHTML(r.deltaF) + "</span>。</p></div>" +
+          '<ul class="delta-cases">' +
+          '<li class="' + (d > 0 ? "on" : "") + '">Δ &gt; 0 → 碰 2 次（两个交点）</li>' +
+          '<li class="' + (d === 0 ? "on" : "") + '">Δ = 0 → 碰 1 次（顶点在 x 轴上）</li>' +
+          '<li class="' + (d < 0 ? "on" : "") + '">Δ &lt; 0 → 碰 0 次（没有交点）</li></ul>' +
+          rootsLine;
+      }
+
+      /* ---------- 对称值表 ---------- */
+      function renderTable(r) {
+        var t = $("symTable");
+        if (!r.isQuad) { t.innerHTML = "<tr><td>先把 a 拖成不为 0 的数，这里会列出对称轴两边的点。</td></tr>"; return; }
+        var aF = new Frac(Math.round(state.a * 2), 2), bF = new Frac(Math.round(state.b * 2), 2), cF = new Frac(Math.round(state.c * 2), 2);
+        var xs = [], ys = [];
+        for (var off = -3; off <= 3; off++) {
+          var xF = r.hF.add(new Frac(off, 1));
+          var yF = aF.mul(xF).mul(xF).add(bF.mul(xF)).add(cF);
+          xs.push(xF); ys.push(yF);
+        }
+        var rowX = "<tr><th>x</th>", rowY = "<tr><th>y</th>";
+        for (var i = 0; i < xs.length; i++) {
+          var isAxis = i === 3;
+          var same = !isAxis && ys[i].eq(ys[6 - i]);
+          rowX += '<td class="' + (isAxis ? "axis-cell" : "") + '">' + fracText(xs[i]) + (isAxis ? "<br><small>↑ 轴</small>" : "") + "</td>";
+          rowY += '<td class="' + (isAxis ? "axis-cell" : (same ? "same" : "")) + '">' + fracText(ys[i]) + "</td>";
+        }
+        t.innerHTML = rowX + "</tr>" + rowY + "</tr>";
+      }
+
+      /* ---------- 总渲染 ---------- */
+      function render() {
+        var r = draw();
+        $("heroFormula").textContent = funcString();
+        $("valA").textContent = disp(state.a);
+        $("valB").textContent = disp(state.b);
+        $("valC").textContent = disp(state.c);
+        renderFacts(r); renderSteps(r); renderTable(r);
+      }
+
+      /* ---------- 控件联动 ---------- */
+      function snap(v, min, max) { v = Math.round(v * 2) / 2; return Math.max(min, Math.min(max, isNaN(v) ? 0 : v)); }
+      function bindPair(rangeId, numId, key, min, max) {
+        var rng = $(rangeId), num = $(numId);
+        rng.addEventListener("input", function () { state[key] = snap(parseFloat(rng.value), min, max); num.value = state[key]; render(); });
+        num.addEventListener("change", function () { state[key] = snap(parseFloat(num.value), min, max); rng.value = state[key]; num.value = state[key]; render(); });
+      }
+      bindPair("inA", "numA", "a", -3, 3);
+      bindPair("inB", "numB", "b", -8, 8);
+      bindPair("inC", "numC", "c", -8, 8);
+
+      function setAll(a, b, c) {
+        state.a = a; state.b = b; state.c = c;
+        $("inA").value = a; $("numA").value = a;
+        $("inB").value = b; $("numB").value = b;
+        $("inC").value = c; $("numC").value = c;
+        probe = null; $("probeRead").innerHTML = "💡 在图上按住滑动：蓝点沿着抛物线走，看看它和对称轴另一边的镜像点，y 一样高。";
+        render();
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var p = btn.getAttribute("data-preset").split(",").map(Number);
+          setAll(p[0], p[1], p[2]);
+        });
+      });
+      function bindToggle(id, key) {
+        $(id).addEventListener("click", function () {
+          show[key] = !show[key];
+          $(id).setAttribute("aria-pressed", show[key] ? "true" : "false");
+          render();
+        });
+      }
+      bindToggle("tglAxis", "axis"); bindToggle("tglVertex", "vertex"); bindToggle("tglRoots", "roots");
+
+      /* ---------- 探点 ---------- */
+      function probeFromEvent(ev) {
+        var rect = svg.getBoundingClientRect();
+        var px = (ev.clientX - rect.left) / rect.width * 800;
+        var x = -8 + (px - 48) / (800 - 48 - 20) * 16;
+        probe = Math.round(x * 4) / 4;
+        var r = calc();
+        if (r.isQuad) {
+          var y = f(probe), mx = 2 * r.h - probe;
+          $("probeRead").innerHTML = "探点：x = <b>" + disp(probe) + "</b> 时，y = <b>" + disp(y) + "</b>；它关于对称轴的镜像点 x = <b>" + disp(Math.round(mx * 100) / 100) + "</b>，y 也是 <b>" + disp(y) + "</b>——两边一样高！";
+        }
+        draw();
+      }
+      var probing = false;
+      svg.addEventListener("pointerdown", function (ev) { probing = true; svg.setPointerCapture(ev.pointerId); probeFromEvent(ev); });
+      svg.addEventListener("pointermove", function (ev) { if (probing) probeFromEvent(ev); });
+      svg.addEventListener("pointerup", function () { probing = false; });
+      svg.addEventListener("pointercancel", function () { probing = false; });
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { render(); });
+
+      /* ---------- 练一练 ---------- */
+      var quiz = null;
+      function rnd(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function newQuiz() {
+        var a = rnd([-2, -1, 1, 2]);
+        var b = rnd([-6, -4, -2, 0, 2, 4, 6]);
+        var c = rnd([-5, -3, -1, 0, 1, 2, 4]);
+        var type = rnd(["axis", "vertex", "delta", "open"]);
+        var hF = new Frac(-Math.round(b * 2), 2 * Math.round(a * 2));
+        var aF = new Frac(Math.round(a * 2), 2), bF = new Frac(Math.round(b * 2), 2), cF = new Frac(Math.round(c * 2), 2);
+        var kF = aF.mul(hF).mul(hF).add(bF.mul(hF)).add(cF);
+        var delta = b * b - 4 * a * c;
+        var fs = "y = " + (a < 0 ? "−" : "") + (Math.abs(a) === 1 ? "" : Math.abs(a)) + "x²" +
+          (b !== 0 ? (b > 0 ? " + " : " − ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "x" : "") +
+          (c !== 0 ? (c > 0 ? " + " : " − ") + Math.abs(c) : "");
+        var q, answer, opts, explain;
+        if (type === "axis") {
+          q = "函数 " + fs + " 的对称轴是？";
+          answer = "x = " + fracText(hF);
+          opts = [answer, "x = " + fracText(new Frac(-hF.n, hF.d)), "x = " + disp(b)];
+          explain = "用公式 x = −b ÷ (2a) = −(" + disp(b) + ") ÷ (2 × " + disp(a) + ") = " + fracText(hF) + "。";
+        } else if (type === "vertex") {
+          q = "函数 " + fs + " 的顶点坐标是？";
+          answer = "(" + fracText(hF) + ", " + fracText(kF) + ")";
+          opts = [answer, "(" + fracText(hF) + ", " + disp(c) + ")", "(" + fracText(new Frac(-hF.n, hF.d)) + ", " + fracText(kF) + ")"];
+          explain = "横坐标 = 对称轴 = " + fracText(hF) + "，再代回原式算出纵坐标 = " + fracText(kF) + "。";
+        } else if (type === "delta") {
+          q = "函数 " + fs + " 的图像与 x 轴有几个交点？";
+          answer = delta > 0 ? "2 个" : (delta === 0 ? "1 个" : "0 个");
+          opts = ["2 个", "1 个", "0 个"];
+          explain = "Δ = b² − 4ac = " + disp(delta) + (delta > 0 ? " ＞ 0，所以碰 2 次。" : (delta === 0 ? " = 0，所以只碰 1 次。" : " ＜ 0，所以碰不到。"));
+        } else {
+          q = "函数 " + fs + " 的开口方向是？";
+          answer = a > 0 ? "向上" : "向下";
+          opts = ["向上", "向下"];
+          explain = "看 a：a = " + disp(a) + (a > 0 ? " ＞ 0，开口向上。" : " ＜ 0，开口向下。");
+        }
+        quiz = { answer: answer, explain: explain, done: false };
+        $("quizQ").textContent = q;
+        $("quizFb").innerHTML = "";
+        // 洗牌
+        for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp; }
+        var box = $("quizOpts"); box.innerHTML = "";
+        opts.forEach(function (o) {
+          var btn = document.createElement("button");
+          btn.className = "btn quiz-opt"; btn.textContent = o;
+          btn.addEventListener("click", function () {
+            if (quiz.done) return;
+            quiz.done = true;
+            if (o === quiz.answer) {
+              btn.classList.add("right");
+              $("quizFb").innerHTML = '<span class="ok">答对了！</span> ' + quiz.explain;
+            } else {
+              btn.classList.add("wrong");
+              Array.prototype.forEach.call(box.children, function (ch) { if (ch.textContent === quiz.answer) ch.classList.add("right"); });
+              $("quizFb").innerHTML = '<span class="no">再想想——</span>正确答案是「' + quiz.answer + "」。 " + quiz.explain;
+            }
+          });
+          box.appendChild(btn);
+        });
+      }
+      $("quizNext").addEventListener("click", newQuiz);
+
+      render();
+      newQuiz();
+    </script>
+  </body>
+</html>
