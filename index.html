@@ -99,13 +99,31 @@
       .ctl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
       .ctl-head label { font-weight: 900; font-size: 17px; }
       .ctl-head .hint { color: var(--ink-soft); font-size: 13px; font-weight: 400; }
-      .ctl-line { display: flex; align-items: center; gap: 10px; }
-      .ctl-line input[type="range"] { flex: 1; height: 36px; }
-      .ctl-line input[type="number"] {
-        width: 74px; font-size: 17px; font-weight: 700; text-align: center; padding: 4px 6px;
-        border: 2px solid var(--card-line); border-radius: 10px; background: var(--paper); color: var(--ink);
+      .ctl-line { display: flex; align-items: center; gap: 8px; }
+      .step-btn {
+        flex: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+        font-family: inherit; font-size: 22px; font-weight: 900; line-height: 1; color: var(--ink);
+        background: var(--chip); border: 2px solid var(--card-line);
+        display: inline-flex; align-items: center; justify-content: center; padding: 0;
+      }
+      .step-btn:hover { border-color: var(--curve); }
+      .step-btn:active { transform: scale(0.92); }
+      .ctl-line input[type="range"] {
+        flex: 1; min-width: 0; height: 44px; cursor: pointer; background: transparent;
+        -webkit-appearance: none; appearance: none; accent-color: var(--ca);
+      }
+      .ctl-line input[type="range"]::-webkit-slider-runnable-track { height: 10px; border-radius: 999px; background: var(--card-line); }
+      .ctl-line input[type="range"]::-moz-range-track { height: 10px; border-radius: 999px; background: var(--card-line); }
+      .ctl-line input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none; width: 32px; height: 32px; border-radius: 50%;
+        margin-top: -11px; background: var(--ink); border: 3px solid var(--card); box-shadow: var(--shadow);
+      }
+      .ctl-line input[type="range"]::-moz-range-thumb {
+        width: 26px; height: 26px; border-radius: 50%; background: var(--ink); border: 3px solid var(--card); box-shadow: var(--shadow);
       }
       input.rng-a { accent-color: var(--ca); } input.rng-b { accent-color: var(--cb); } input.rng-c { accent-color: var(--cc); }
+      input.rng-a::-webkit-slider-thumb { background: var(--ca); } input.rng-b::-webkit-slider-thumb { background: var(--cb); } input.rng-c::-webkit-slider-thumb { background: var(--cc); }
+      input.rng-a::-moz-range-thumb { background: var(--ca); } input.rng-b::-moz-range-thumb { background: var(--cb); } input.rng-c::-moz-range-thumb { background: var(--cc); }
       .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
       .btn {
         font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; color: var(--ink);
@@ -270,7 +288,6 @@
         header.intro p { font-size: 15px; }
         .formula-hero { padding: 8px 14px; }
         .ctl-head { flex-wrap: wrap; gap: 0 8px; }
-        .ctl-line input[type="number"] { width: 64px; }
         .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .fact .v { font-size: 18px; overflow-wrap: break-word; }
         .sym-scroll { overflow-x: visible; }
@@ -304,22 +321,25 @@
             <div class="ctl-row">
               <div class="ctl-head"><label class="va" for="inA">a = <span id="valA">1</span></label><span class="hint">管开口方向和宽窄</span></div>
               <div class="ctl-line">
-                <input type="range" class="rng-a" id="inA" min="-3" max="3" step="0.5" value="1" aria-label="系数 a" />
-                <input type="number" id="numA" min="-3" max="3" step="0.5" value="1" aria-label="系数 a 数值" />
+                <button type="button" class="step-btn" data-key="a" data-dir="-1" aria-label="a 减小 0.5">−</button>
+                <input type="range" class="rng-a" id="inA" min="-3" max="3" step="0.5" value="1" aria-label="系数 a（滑动调整）" />
+                <button type="button" class="step-btn" data-key="a" data-dir="1" aria-label="a 增大 0.5">＋</button>
               </div>
             </div>
             <div class="ctl-row">
               <div class="ctl-head"><label class="vb" for="inB">b = <span id="valB">−2</span></label><span class="hint">和 a 一起管对称轴</span></div>
               <div class="ctl-line">
-                <input type="range" class="rng-b" id="inB" min="-8" max="8" step="0.5" value="-2" aria-label="系数 b" />
-                <input type="number" id="numB" min="-8" max="8" step="0.5" value="-2" aria-label="系数 b 数值" />
+                <button type="button" class="step-btn" data-key="b" data-dir="-1" aria-label="b 减小 0.5">−</button>
+                <input type="range" class="rng-b" id="inB" min="-8" max="8" step="0.5" value="-2" aria-label="系数 b（滑动调整）" />
+                <button type="button" class="step-btn" data-key="b" data-dir="1" aria-label="b 增大 0.5">＋</button>
               </div>
             </div>
             <div class="ctl-row">
               <div class="ctl-head"><label class="vc" for="inC">c = <span id="valC">−3</span></label><span class="hint">图像与 y 轴交点</span></div>
               <div class="ctl-line">
-                <input type="range" class="rng-c" id="inC" min="-8" max="8" step="0.5" value="-3" aria-label="系数 c" />
-                <input type="number" id="numC" min="-8" max="8" step="0.5" value="-3" aria-label="系数 c 数值" />
+                <button type="button" class="step-btn" data-key="c" data-dir="-1" aria-label="c 减小 0.5">−</button>
+                <input type="range" class="rng-c" id="inC" min="-8" max="8" step="0.5" value="-3" aria-label="系数 c（滑动调整）" />
+                <button type="button" class="step-btn" data-key="c" data-dir="1" aria-label="c 增大 0.5">＋</button>
               </div>
             </div>
             <div class="presets" role="group" aria-label="例子">
@@ -1099,20 +1119,26 @@
 
       /* ---------- 控件联动 ---------- */
       function snap(v, min, max) { v = Math.round(v * 2) / 2; return Math.max(min, Math.min(max, isNaN(v) ? 0 : v)); }
-      function bindPair(rangeId, numId, key, min, max) {
-        var rng = $(rangeId), num = $(numId);
-        rng.addEventListener("input", function () { state[key] = snap(parseFloat(rng.value), min, max); num.value = state[key]; render(); });
-        num.addEventListener("change", function () { state[key] = snap(parseFloat(num.value), min, max); rng.value = state[key]; num.value = state[key]; render(); });
+      var ctlRange = { a: [-3, 3], b: [-8, 8], c: [-8, 8] };
+      function bindCtl(rangeId, key) {
+        var rng = $(rangeId), mm = ctlRange[key];
+        rng.addEventListener("input", function () { state[key] = snap(parseFloat(rng.value), mm[0], mm[1]); render(); });
       }
-      bindPair("inA", "numA", "a", -3, 3);
-      bindPair("inB", "numB", "b", -8, 8);
-      bindPair("inC", "numC", "c", -8, 8);
+      bindCtl("inA", "a"); bindCtl("inB", "b"); bindCtl("inC", "c");
+      Array.prototype.forEach.call(document.querySelectorAll(".step-btn"), function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-key"), dir = parseFloat(btn.getAttribute("data-dir")), mm = ctlRange[key];
+          state[key] = snap(state[key] + dir * 0.5, mm[0], mm[1]);
+          document.getElementById("in" + key.toUpperCase()).value = state[key];
+          render();
+        });
+      });
 
       function setAll(a, b, c) {
         state.a = a; state.b = b; state.c = c;
-        $("inA").value = a; $("numA").value = a;
-        $("inB").value = b; $("numB").value = b;
-        $("inC").value = c; $("numC").value = c;
+        $("inA").value = a;
+        $("inB").value = b;
+        $("inC").value = c;
         probe = null; $("probeRead").innerHTML = "💡 在图上按住滑动：蓝点沿着抛物线走，看看它和对称轴另一边的镜像点，y 一样高。";
         render();
       }
