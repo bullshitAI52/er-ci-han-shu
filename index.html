@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>二次函数入门</title>
-    <meta name="description" content="拖动 a、b、c 看抛物线实时变化：对称轴 x = −b/(2a) 怎么算、顶点怎么求、判别式怎么判断交点，一张图看懂二次函数。" />
+    <meta name="description" content="拖动 a、b、c 看抛物线实时变化：对称轴 x = −b/(2a) 怎么算、顶点式 y = a(x−h)²+k 怎么改写、顶点怎么读、判别式怎么判断交点，一张图看懂二次函数。" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -193,6 +193,46 @@
       .abc-item p { margin: 0; font-size: 14px; color: var(--ink-soft); }
       .abc-item p b { color: var(--ink); }
       .numline-card { margin-bottom: 16px; }
+      .vertex-spot { border: 3px solid var(--curve); margin-bottom: 16px; }
+      .vertex-spot .tag {
+        display: inline-block; background: var(--curve); color: #fff; font-weight: 900; font-size: 13px;
+        border-radius: 999px; padding: 2px 12px; letter-spacing: 0.08em;
+      }
+      .vertex-big {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 4px;
+        font-size: clamp(30px, 6.5vw, 48px); font-weight: 900; line-height: 1.25; overflow-wrap: break-word;
+      }
+      .vertex-big .vh { color: var(--red); } .vertex-big .vk { color: var(--green); }
+      .vertex-live { font-size: 18px; font-weight: 700; margin: 8px 0 0; overflow-wrap: break-word; line-height: 1.7; }
+      .vertex-live .res-v { color: var(--curve); font-weight: 900; font-size: 20px; }
+      .vertex-live .res-h { color: var(--red); font-weight: 900; }
+      .vertex-live .res-k { color: var(--green); font-weight: 900; }
+      .vertex-convert {
+        margin-top: 14px; background: var(--chip); border-radius: 12px; padding: 12px 14px; font-size: 15px;
+      }
+      .vertex-convert .vc-title { font-weight: 900; margin-bottom: 6px; }
+      .vertex-convert ol { margin: 0; padding-left: 22px; }
+      .vertex-convert li { margin: 3px 0; }
+      .hk-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+      @media (max-width: 700px) { .hk-row { grid-template-columns: 1fr; } }
+      .hk-item { background: var(--chip); border-radius: 12px; padding: 12px 14px; }
+      .hk-item .hk-head { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
+      .hk-badge {
+        display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none;
+        border-radius: 50%; color: #fff; font-weight: 900; font-size: 19px;
+      }
+      .hk-badge.ha { background: var(--ca); } .hk-badge.hh { background: var(--red); } .hk-badge.hk { background: var(--green); }
+      .hk-item .hk-name { font-weight: 900; font-size: 16px; }
+      .hk-item .hk-now { margin-left: auto; font-weight: 900; font-size: 17px; }
+      .hk-item p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+      .hk-item p b { color: var(--ink); }
+      .hero-vertex {
+        margin-top: 10px; margin-left: 10px; display: inline-block; max-width: 100%; overflow-wrap: break-word;
+        background: var(--chip); border: 2px dashed var(--curve); border-radius: 14px; padding: 8px 18px;
+        font-size: clamp(17px, 3.8vw, 23px); font-weight: 900;
+      }
+      .hero-vertex .hv-label { font-size: 13px; font-weight: 900; color: var(--curve); letter-spacing: 0.06em; margin-right: 8px; }
+      @media (max-width: 560px) { .hero-vertex { margin-left: 0; display: block; text-align: center; } }
       svg#numline { width: 100%; height: auto; display: block; }
       .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.15; }
       .frac .top { display: block; border-bottom: 2px solid currentColor; padding: 0 4px; }
@@ -230,6 +270,7 @@
         <h1>二次函数<span class="fx">图纸</span>：一张图看懂抛物线</h1>
         <p>拖动下面的滑杆，改一改 a、b、c，抛物线就会跟着变。对称轴、顶点、交点全都标在图上，右边还有一步一步的算法。</p>
         <div class="formula-hero" id="heroFormula">y = x² − 2x − 3</div>
+        <div class="hero-vertex" id="heroVertex"><span class="hv-label">顶点式</span><span id="heroVertexText">y = (x − 1)² − 4</span></div>
       </header>
 
       <section aria-label="动手画一画">
@@ -278,9 +319,10 @@
         <div class="facts" id="facts"></div>
       </section>
 
-      <section aria-label="对称轴怎么算">
-        <h2 class="sec"><span class="no">2</span>对称轴怎么算</h2>
+      <section aria-label="对称轴与顶点式怎么算">
+        <h2 class="sec"><span class="no">2</span>对称轴与顶点式怎么算</h2>
         <div class="card axis-spot" id="axisSpot"></div>
+        <div class="card vertex-spot" id="vertexSpot"></div>
         <div class="card numline-card">
           <h3>在数轴上看：对称轴到底在哪</h3>
           <p style="margin-top:0">把算出来的对称轴位置标到数轴上：<strong style="color:var(--red)">红色记号</strong>就是对称轴 x = −b/(2a) 落点的地方；它左右<strong>等距离</strong>的两个蓝点，在抛物线上一样高。拖动 a、b，红记号会跟着在数轴上移动。</p>
@@ -328,7 +370,9 @@
           <div class="card know green">
             <h3>顶点式</h3>
             <div class="big">y = a(x − h)² + k</div>
-            <p>写成这个样子，顶点 <b>(h, k)</b> 一眼就能读出来，对称轴是 x = h。上面图里会实时帮你改写。</p>
+            <p>写成这个样子，顶点 <b>(h, k)</b> 一眼就能读出来，对称轴是 x = h。</p>
+            <p style="margin-top:8px">现在这个函数的顶点式：<b id="knowVertex" style="color:var(--curve)">y = (x − 1)² − 4</b>，直接读出顶点 (1, −4)。</p>
+            <p style="margin-top:6px">易错点：括号里是 <b>减 h</b>——看到 (x − 1)²，h = 1；看到 (x + 2)²，是 (x − (−2))²，h = −2。</p>
           </div>
           <div class="card know orange">
             <h3>判别式 Δ</h3>
@@ -553,7 +597,8 @@
         var openSub = state.a > 0 ? "顶点是最低点" : "顶点是最高点";
         var rootsTxt = r.delta > 0 ? "碰 2 次" : (r.delta === 0 ? "碰 1 次" : "不碰");
         box.innerHTML =
-          '<div class="fact"><div class="k">一般式</div><div class="v" style="font-size:19px">' + funcString() + '</div><div class="s">顶点式：' + vertexFormString(r) + "</div></div>" +
+          '<div class="fact"><div class="k">一般式</div><div class="v" style="font-size:19px">' + funcString() + '</div><div class="s">y = ax² + bx + c 的样子</div></div>' +
+          '<div class="fact" style="border-color:var(--curve)"><div class="k" style="color:var(--curve)">顶点式 ★</div><div class="v" style="font-size:19px">' + vertexFormString(r) + '</div><div class="s">y = a(x − h)² + k，顶点 (h, k) 直接读</div></div>' +
           '<div class="fact"><div class="k">开口</div><div class="v">' + openTxt + '</div><div class="s">' + openSub + "，|a| = " + disp(Math.abs(state.a)) + "</div></div>" +
           '<div class="fact"><div class="k">对称轴</div><div class="v">x = ' + fracText(r.hF) + '</div><div class="s">公式：x = −b ÷ (2a)</div></div>' +
           '<div class="fact"><div class="k">顶点</div><div class="v">(' + fracText(r.hF) + ", " + fracText(r.kF) + ')</div><div class="s">' + (state.a > 0 ? "最小值" : "最大值") + " y = " + fracText(r.kF) + "</div></div>" +
@@ -591,6 +636,58 @@
           '<p>叫<b>常数项</b>（后面不带 x）。是图像与 y 轴交点的高度；<b>它不影响对称轴</b>，只管把图像上下推。</p></div>' +
           '</div>' +
           '<p style="margin:12px 0 0;font-size:14px;color:var(--ink-soft)">认数小窍门：看 y = ax² + bx + c 时，谁站在 x² 前面谁就是 a，站在 x 前面（只带一个 x）就是 b，光杆一个数就是 c；某一项没有，就当它是 0。</p>';
+      }
+
+      /* ---------- 重点形式：顶点式 y = a(x − h)² + k ---------- */
+      function vertexFormHTML(r) {
+        // 带颜色的顶点式：a 蓝、h 红、k 绿，数值用分数显示
+        var aHTML;
+        if (state.a === 1) aHTML = "";
+        else if (state.a === -1) aHTML = '<span class="va">−</span>';
+        else aHTML = '<span class="va">' + disp(state.a) + "</span>";
+        var mid;
+        if (r.hF.n === 0) mid = "x²";
+        else mid = "(x " + (r.hF.n > 0 ? "− " : "+ ") + '<span class="vh">' + fracHTML(new Frac(Math.abs(r.hF.n), r.hF.d)) + "</span>)²";
+        var tail = "";
+        if (r.kF.n !== 0) tail = " " + (r.kF.n > 0 ? "+ " : "− ") + '<span class="vk">' + fracHTML(new Frac(Math.abs(r.kF.n), r.kF.d)) + "</span>";
+        return "y = " + aHTML + mid + tail;
+      }
+      function renderVertexSpot(r) {
+        var box = $("vertexSpot");
+        if (!box) return;
+        if (!r.isQuad) {
+          box.innerHTML = '<span class="tag">重点形式 · 顶点式</span>' +
+            '<div class="vertex-big">y = <span class="va">a</span>(x − <span class="vh">h</span>)² + <span class="vk">k</span></div>' +
+            '<div class="warn">现在 a = 0，不是二次函数，写不出顶点式，也没有顶点。把 a 拖回不为 0 再看。</div>';
+          return;
+        }
+        var hTxt = fracText(r.hF), kTxt = fracText(r.kF);
+        var aTxt = disp(state.a);
+        // 括号里符号的读法说明（针对当前 h 的正负）
+        var readH;
+        if (r.hF.n === 0) readH = "现在括号里就是 x²，没有加减，说明 h = 0，顶点在 y 轴上。";
+        else if (r.hF.n > 0) readH = "现在括号里是 (x − " + fracText(new Frac(Math.abs(r.hF.n), r.hF.d)) + ")，减掉的这个数就是 h，所以 h = " + hTxt + "。";
+        else readH = "现在括号里是 (x + " + fracText(new Frac(Math.abs(r.hF.n), r.hF.d)) + ")，要看成 (x − (" + hTxt + "))，所以 h = " + hTxt + "，别读成正数！";
+        box.innerHTML =
+          '<span class="tag">重点形式 · 顶点式也要会</span>' +
+          '<div class="vertex-big"><span>y =&nbsp;</span><span class="va">a</span><span>(x −&nbsp;</span><span class="vh">h</span><span>)² +&nbsp;</span><span class="vk">k</span></div>' +
+          '<div class="vertex-big" style="font-size:clamp(24px,5vw,36px);margin-top:0" aria-label="当前函数的顶点式">' + vertexFormHTML(r) + '</div>' +
+          '<p class="vertex-live">同一个函数，换个写法就是顶点式：<br><span style="color:var(--ink-soft);font-size:15px">一般式</span> ' + funcString() +
+          '<br><span style="color:var(--curve);font-size:15px;font-weight:900">顶点式</span> <span class="res-v">' + vertexFormString(r) + '</span>' +
+          '　→　一眼读出：顶点 <span class="res-h">(' + hTxt + ', </span><span class="res-k">' + kTxt + ')</span>，对称轴 <span class="res-h">x = ' + hTxt + '</span>，' + (state.a > 0 ? '最小值' : '最大值') + ' <span class="res-k">y = ' + kTxt + '</span>。</p>' +
+          '<div class="hk-row">' +
+          '<div class="hk-item"><div class="hk-head"><span class="hk-badge ha">a</span><span class="hk-name">还是原来那个 a</span><span class="hk-now va">a = ' + aTxt + '</span></div>' +
+          '<p>和一般式里的 a <b>完全相同</b>，管开口方向和宽窄。改写成顶点式时 a 不变。</p></div>' +
+          '<div class="hk-item"><div class="hk-head"><span class="hk-badge hh">h</span><span class="hk-name">顶点的横坐标</span><span class="hk-now" style="color:var(--red)">h = ' + hTxt + '</span></div>' +
+          '<p>就是对称轴的位置：<b>h = −b ÷ (2a)</b>。括号里写的是 <b>(x − h)</b>，读 h 时要<b>变号看</b>。</p></div>' +
+          '<div class="hk-item"><div class="hk-head"><span class="hk-badge hk">k</span><span class="hk-name">顶点的纵坐标</span><span class="hk-now" style="color:var(--green)">k = ' + kTxt + '</span></div>' +
+          '<p>是顶点的高低，也是函数的<b>' + (state.a > 0 ? '最小值' : '最大值') + '</b>。把 x = h 代回原式算出的 y 就是 k。</p></div>' +
+          '</div>' +
+          '<div class="vertex-convert"><div class="vc-title">一般式 → 顶点式，三步换算（当前数字）</div><ol>' +
+          '<li>先算 h：h = −b ÷ (2a) = −(' + disp(state.b) + ') ÷ (2 × ' + disp(state.a) + ') = <b>' + hTxt + '</b>；</li>' +
+          '<li>再算 k：把 x = ' + hTxt + ' 代回 ' + funcString() + '，得 y = <b>' + kTxt + '</b>；</li>' +
+          '<li>最后套模板：y = a(x − h)² + k → <b>' + vertexFormString(r) + '</b>。展开它验算，应该和一般式一模一样。</li></ol>' +
+          '<p style="margin:8px 0 0;color:var(--ink-soft)">' + readH + ' 反过来，给你顶点式也能直接读顶点，不用再套公式硬算。</p></div>';
       }
 
       /* ---------- 数轴：把对称轴标出来 ---------- */
@@ -685,7 +782,8 @@
           '<div class="step"><span class="n blue">2</span><p>把这个 x 代回原式算 y：<br><span class="math">y = ' + disp(a) + " × (" + fracText(r.hF) + ")² + (" + disp(b) + ") × (" + fracText(r.hF) + ") + (" + disp(c) + ")</span></p></div>" +
           '<div class="step"><span class="n blue">3</span><p>逐项算：<span class="math">= ' + disp(Math.round(p1 * 100) / 100) + " + (" + disp(Math.round(p2 * 100) / 100) + ") + (" + disp(c) + ") = " + fracHTML(r.kF) + "</span>。</p></div>" +
           '<div class="step"><span class="n blue">4</span><p>也可以用顶点公式直接算纵坐标：(4ac − b²) ÷ (4a)，结果一样。</p></div>' +
-          '<div class="result-line blue">顶点：(' + fracText(r.hF) + ", " + fracText(r.kF) + ")，" + (a > 0 ? "是最低点" : "是最高点") + "</div>";
+          '<div class="step"><span class="n blue">5</span><p>把 h、k 套进模板就得到<b>顶点式</b>：<span class="math">' + vertexFormString(r) + '</span>——顶点直接写在式子里。</p></div>' +
+          '<div class="result-line blue">顶点：(' + fracText(r.hF) + ", " + fracText(r.kF) + ")，" + (a > 0 ? "是最低点" : "是最高点") + "｜顶点式：" + vertexFormString(r) + "</div>";
 
         var d = r.delta;
         var rootsLine = "";
@@ -732,10 +830,19 @@
       function render() {
         var r = draw();
         $("heroFormula").textContent = funcString();
+        var hv = $("heroVertexText"), kv = $("knowVertex");
+        if (r.isQuad) {
+          if (hv) hv.textContent = vertexFormString(r);
+          if (kv) kv.textContent = vertexFormString(r);
+          var hvBox = $("heroVertex"); if (hvBox) hvBox.style.display = "";
+        } else {
+          var hvBox2 = $("heroVertex"); if (hvBox2) hvBox2.style.display = "none";
+          if (kv) kv.textContent = "（a = 0 时没有顶点式）";
+        }
         $("valA").textContent = disp(state.a);
         $("valB").textContent = disp(state.b);
         $("valC").textContent = disp(state.c);
-        renderFacts(r); renderAxisSpot(r); drawNumLine(r); renderSteps(r); renderTable(r);
+        renderFacts(r); renderAxisSpot(r); renderVertexSpot(r); drawNumLine(r); renderSteps(r); renderTable(r);
       }
 
       /* ---------- 控件联动 ---------- */
@@ -799,10 +906,17 @@
         var a = rnd([-2, -1, 1, 2]);
         var b = rnd([-6, -4, -2, 0, 2, 4, 6]);
         var c = rnd([-5, -3, -1, 0, 1, 2, 4]);
-        var type = rnd(["axis", "vertex", "delta", "open"]);
+        var type = rnd(["axis", "vertex", "delta", "open", "vform", "vread"]);
         var hF = new Frac(-Math.round(b * 2), 2 * Math.round(a * 2));
         var aF = new Frac(Math.round(a * 2), 2), bF = new Frac(Math.round(b * 2), 2), cF = new Frac(Math.round(c * 2), 2);
         var kF = aF.mul(hF).mul(hF).add(bF.mul(hF)).add(cF);
+        function vfStr(aa, hh, kk) {
+          var s = "y = " + (aa < 0 ? "−" : "") + (Math.abs(aa) === 1 ? "" : Math.abs(aa));
+          if (hh.n === 0) s += "x²";
+          else s += "(x " + (hh.n > 0 ? "− " : "+ ") + fracText(new Frac(Math.abs(hh.n), hh.d)) + ")²";
+          if (kk.n !== 0) s += " " + (kk.n > 0 ? "+ " : "− ") + fracText(new Frac(Math.abs(kk.n), kk.d));
+          return s;
+        }
         var delta = b * b - 4 * a * c;
         var fs = "y = " + (a < 0 ? "−" : "") + (Math.abs(a) === 1 ? "" : Math.abs(a)) + "x²" +
           (b !== 0 ? (b > 0 ? " + " : " − ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "x" : "") +
@@ -823,6 +937,22 @@
           answer = delta > 0 ? "2 个" : (delta === 0 ? "1 个" : "0 个");
           opts = ["2 个", "1 个", "0 个"];
           explain = "Δ = b² − 4ac = " + disp(delta) + (delta > 0 ? " ＞ 0，所以碰 2 次。" : (delta === 0 ? " = 0，所以只碰 1 次。" : " ＜ 0，所以碰不到。"));
+        } else if (type === "vform") {
+          q = "函数 " + fs + " 改写成顶点式是？";
+          answer = vfStr(a, hF, kF);
+          opts = [answer, vfStr(a, new Frac(-hF.n, hF.d), kF), vfStr(a, hF, cF)];
+          // 去重：h=0 或 k=c 时选项可能重复，重复则换一个错项
+          if (opts[1] === answer) opts[1] = vfStr(-a, hF, kF);
+          if (opts[2] === answer) opts[2] = vfStr(a, hF, new Frac(-kF.n, kF.d));
+          explain = "先算 h = −b ÷ (2a) = " + fracText(hF) + "，再代回算 k = " + fracText(kF) + "，套 y = a(x − h)² + k 就得到 " + answer + "。";
+        } else if (type === "vread") {
+          var vf = vfStr(a, hF, kF);
+          q = "顶点式 " + vf + " 的顶点坐标是？";
+          answer = "(" + fracText(hF) + ", " + fracText(kF) + ")";
+          opts = [answer, "(" + fracText(new Frac(-hF.n, hF.d)) + ", " + fracText(kF) + ")", "(" + fracText(hF) + ", " + fracText(new Frac(-kF.n, kF.d)) + ")"];
+          if (opts[1] === answer) opts[1] = "(" + fracText(hF) + ", " + disp(c) + ")";
+          if (opts[2] === answer) opts[2] = "(" + disp(c) + ", " + fracText(kF) + ")";
+          explain = "顶点式 y = a(x − h)² + k 里，括号中减掉的数变号读就是 h = " + fracText(hF) + "，最后的常数就是 k = " + fracText(kF) + "，顶点是 (" + fracText(hF) + ", " + fracText(kF) + ")。";
         } else {
           q = "函数 " + fs + " 的开口方向是？";
           answer = a > 0 ? "向上" : "向下";
